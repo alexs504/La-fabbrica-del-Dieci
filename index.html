@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA FABBRICA DI DIECI – ESCAPE ROOM DEL NUMERO 10 (v2 – 14/12/2026)</title>
+<!--
+  ESCAPE ROOM «LA FABBRICA DI DIECI» – introduzione del numero 10 – classe prima
+  Versione 2 – 14 dicembre 2026: link Wordwall dei 3 pacchi bonus già inseriti; la voce non viene più interrotta a metà frase (il gioco aspetta la fine
+  della lettura prima del regalo, dell'aiuto e della soluzione; nello stendino la consegna del livello 3 si legge
+  per intero; i puntini di sospensione fanno una pausa invece di attaccare la frase dopo).
+  Versione 1 – 11 dicembre 2026.
+  - Storia: è la vigilia di Natale. Pasticcio, il gatto della fabbrica dei regali, ha schiacciato il grande
+    bottone rosso e tutte le macchine sono impazzite. L'elfo Dieci (dritto come l'1, con la ghirlanda rotonda
+    come lo 0) chiede aiuto: servono 15 regali per la slitta di Babbo Natale, uno per ogni bambino.
+  - 15 bambini, 15 turni: 3 GIRI da 5 reparti (giro 1 FACILE, giro 2 MEDIO, giro 3 SFIDA).
+    A ogni turno la maestra può cambiare il livello (★ = livello consigliato per il giro).
+  - I 5 reparti (giochi nuovi rispetto alle escape del 7, dell'8 e del 9):
+      1. IL NASTRO DEI REGALI – acchiappare al volo i regali che scorrono e riempire il pacco da 10
+      2. LA MACCHINA DEI NUMERI – contare e scrivere il numero con i tasti (10 = prima 1, poi 0)
+      3. LA GHIRLANDA DELL'ALBERO – continuare un ritmo di colori fino a 10 palline
+      4. LO STENDINO DEI GUANTI – trovare i guanti gemelli e contare di 2 in 2 fino a 10
+      5. LA TOMBOLA DEGLI ELFI – riconoscere i numeri fino a 10 (cifre, pallini, numeri misteriosi) e fare cinquina
+  - Dopo il 5° e il 10° regalo: LE MARACHELLE DI PASTICCIO per tutta la classe (risposta in coro).
+  - Finale: LE 10 RENNE (2 domande in coro, 5 + 5 = 10 renne), la slitta parte, poi la carta d'identità del 10.
+  - Errori: 1° errore «RIPROVA» con suggerimento, 2° errore aiuto visivo, 3° errore la soluzione
+    si mostra con un'animazione; il bambino la ripete e riceve comunque il regalo.
+  - Funziona senza internet (tranne i 3 giochi Wordwall dei pacchi bonus, alla fine).
+  - Le immagini vanno messe NELLA STESSA CARTELLA di questo file, con i nomi indicati in IMMAGINI.
+    Finché un'immagine manca, il gioco usa un disegno sostitutivo.
+  - I link Wordwall si inseriscono dal PANNELLO DELLA MAESTRA (tasto ⚙ in basso a destra o tasto M)
+    oppure qui sotto in LINK_WORDWALL.
+-->
+<style>
+:root{
+  --notte:#0b1d3a; --notte2:#1e3a6b; --oro:#ffc83d; --oro2:#f59e0b; --rosso:#dc2626; --verde:#16a34a;
+  --blu:#3b82f6; --viola:#8b5cf6; --rosa:#ec4899; --ciano:#22d3ee; --arancio:#fb923c; --ink:#1e1b2e; --neve:#e0f2fe;
+  --font:"Arial Rounded MT Bold","Trebuchet MS",Verdana,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);text-transform:uppercase;color:var(--ink);background:var(--notte);-webkit-user-select:none;user-select:none}
+button{font-family:inherit;text-transform:uppercase;cursor:pointer;border:none}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;background-size:cover;background-position:center}
+.screen.on{display:flex}
+/* sfondo disegnato: notte al Polo Nord con aurora e neve */
+.bgNeve{background-color:var(--notte);
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 160px 120px,#e0f2fe 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 100px 190px,#fff 50%,transparent 51%),
+    radial-gradient(ellipse at 30% 10%,rgba(34,197,94,.35) 0,transparent 45%),
+    radial-gradient(ellipse at 80% 5%,rgba(34,211,238,.3) 0,transparent 40%),
+    linear-gradient(180deg,#0b1d3a 0%,#1e3a6b 70%,#dbeafe 100%);
+  background-size:220px 220px,220px 220px,220px 220px,100% 100%,100% 100%,100% 100%;
+  background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat;
+}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,58,.25),rgba(11,29,58,.55));pointer-events:none;z-index:0}
+.nevica{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.75;
+  background-image:radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 120px 80px,#fff 50%,transparent 51%),
+    radial-gradient(4px 4px at 200px 150px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,#fff 50%,transparent 51%);
+  background-size:240px 240px;animation:nevica 14s linear infinite}
+@keyframes nevica{from{background-position:0 0}to{background-position:60px 240px}}
+
+/* ---------- pulsanti ---------- */
+.btn{font-size:3.4vh;font-weight:900;padding:1.6vh 3.2vh;border-radius:2.2vh;color:#fff;box-shadow:0 .8vh 0 rgba(0,0,0,.35);letter-spacing:.04em;transition:transform .08s}
+.btn:active{transform:translateY(.5vh);box-shadow:0 .3vh 0 rgba(0,0,0,.35)}
+.btn[disabled]{opacity:.4;cursor:default}
+.verde{background:var(--verde)}.rosso{background:var(--rosso)}.blu{background:var(--blu)}.viola{background:var(--viola)}.rosa{background:var(--rosa)}.arancio{background:var(--arancio)}
+.oro{background:var(--oro);color:var(--ink)}.bianco{background:#fff;color:var(--ink)}.ciano{background:var(--ciano);color:var(--ink)}
+.tondo{width:8vh;height:8vh;border-radius:50%;font-size:4vh;background:#fff;box-shadow:0 .6vh 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;flex:none}
+.big{font-size:4.2vh;padding:2vh 4vh}
+.row{display:flex;gap:2.5vh;align-items:center;justify-content:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:2vh;align-items:center;justify-content:center}
+.trema{animation:trema .4s}
+@keyframes trema{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-1.5vh)}40%,80%{transform:translateX(1.5vh)}}
+@keyframes pulsaS{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes lampeggia{50%{opacity:.3}}
+
+/* ---------- immagini e avatar ---------- */
+.avatar{display:flex;align-items:center;justify-content:center;flex:none}
+.avatar img,.avatar svg{max-width:100%;max-height:100%}
+.cornice{border-radius:50%;background:#fff;border:.7vh solid var(--oro);overflow:hidden;box-shadow:0 0 0 .5vh var(--rosso),0 .8vh 2vh rgba(0,0,0,.45)}
+.cornice img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:6%}
+.cornice svg{width:90%;height:90%}
+
+/* ---------- copertina ---------- */
+#sIntro{align-items:center;justify-content:center}
+.introBox{position:relative;z-index:2;background:rgba(11,29,58,.9);border-radius:4vh;padding:3.5vh 5vh;max-width:94vw;box-shadow:0 0 6vh rgba(255,200,61,.35);border:.8vh solid var(--oro);display:flex;flex-direction:column;align-items:center;gap:2.4vh;color:#fff}
+.titolo{font-size:8.5vh;font-weight:900;color:#fff;text-align:center;line-height:1;text-shadow:0 .6vh 0 var(--rosso),0 0 3vh rgba(255,200,61,.8)}
+.titolo .dieci{color:var(--oro)}
+.sottotitolo{font-size:3.4vh;color:var(--oro);letter-spacing:.2em;text-align:center;margin-top:1vh}
+.introRow{display:flex;gap:3vh;align-items:center}
+.fumetto{background:#fff;color:var(--ink);border:.5vh solid var(--ink);border-radius:3vh;padding:2vh 3vh;font-size:3.3vh;font-weight:900;line-height:1.3;position:relative}
+.fumetto.grande{font-size:2.9vh;max-width:58vw;padding:2.2vh 3vh}
+.scena{border-radius:3vh;overflow:hidden;border:.6vh solid rgba(255,255,255,.7);background:#0b1d3a}
+.scena img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+
+/* ---------- mappa ---------- */
+.barraMappa{position:relative;z-index:3;display:flex;align-items:center;gap:2vh;padding:1.2vh 3vh;background:rgba(11,29,58,.8);color:#fff;height:12vh;flex:none;border-bottom:.4vh solid var(--oro)}
+.barraMappa .tit{font-size:4.2vh;font-weight:900;flex:1;line-height:1.05}
+.barraMappa .tit small{display:block;font-size:2.6vh;color:var(--oro)}
+.giroBadge{background:var(--oro);color:var(--ink);border-radius:2vh;padding:1vh 2.2vh;font-size:3vh;font-weight:900;text-align:center;line-height:1.1}
+.giroBadge small{display:block;font-size:2vh}
+#mapArea{position:relative;flex:1;overflow:hidden;z-index:2}
+.attr{position:absolute;transform:translate(-50%,-50%);width:27vh;height:27vh;border-radius:3.5vh;border:.7vh solid #fff;background-size:cover;background-position:center;padding:0;
+  box-shadow:0 1vh 2.5vh rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:12vh;overflow:visible}
+.attr .num{position:absolute;top:-2.2vh;left:-2.2vh;width:6.4vh;height:6.4vh;border-radius:50%;background:var(--rosso);color:#fff;font-size:3.8vh;font-weight:900;display:flex;align-items:center;justify-content:center;border:.45vh solid #fff;z-index:2}
+.attr .nome{position:absolute;top:100%;margin-top:1.3vh;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:1.5vh;padding:.5vh 1.6vh;font-size:2.4vh;font-weight:900;color:var(--ink);box-shadow:0 .5vh 0 rgba(0,0,0,.3)}
+.attr .stelle{position:absolute;bottom:-1.6vh;left:50%;transform:translateX(-50%);display:flex;gap:.6vh;z-index:2}
+.attr .stelle i{width:3vh;height:3vh;border-radius:50%;background:#4b5563;border:.35vh solid #fff;font-style:normal;font-size:1.8vh;display:flex;align-items:center;justify-content:center}
+.attr .stelle i.on{background:var(--oro)}
+.attr.accesa{border-color:var(--oro);box-shadow:0 0 0 .6vh rgba(255,200,61,.5),0 0 5vh var(--oro);animation:pulsaA 1.5s infinite}
+@keyframes pulsaA{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.attr.fatta{filter:grayscale(.75) brightness(.7)}
+.attr .spunta{position:absolute;top:-2.6vh;right:-2.6vh;font-size:5vh;z-index:3;filter:none}
+.tabellone{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:.7vh;padding:1.1vh;background:rgba(11,29,58,.85);flex:none;border-top:.4vh solid var(--oro)}
+.tabellone .lbl{color:#fff;font-size:2.2vh;margin-right:1vh;line-height:1.1;text-align:right}
+.tabellone .b{width:6.6vh;height:6.6vh;position:relative}
+.tabellone .b svg{width:100%;height:100%}
+.tabellone .b.corrente{animation:pulsaS 1s infinite}
+.tabellone .slittina{font-size:5vh;margin-left:1vh}
+
+/* ---------- schermata reparto ---------- */
+.barra{display:flex;align-items:center;gap:1.8vh;padding:1vh 2.5vh;background:rgba(11,29,58,.85);color:#fff;min-height:11vh;flex:none;border-bottom:.4vh solid var(--oro);position:relative;z-index:2}
+.badgeA{width:8.5vh;height:8.5vh;border-radius:2vh;background:var(--rosso);border:.5vh solid #fff;display:flex;align-items:center;justify-content:center;font-size:5vh;flex:none;background-size:cover;background-position:center}
+.hTitolo{font-size:3.6vh;font-weight:900;flex:1 1 auto;min-width:0;line-height:1.1}
+.hTitolo small{display:block;font-size:2.2vh;color:var(--oro)}
+.hBambino{font-size:2.8vh;font-weight:900;background:rgba(255,255,255,.14);padding:1vh 1.8vh;border-radius:1.6vh;white-space:nowrap}
+.hLivello{font-size:3.4vh;white-space:nowrap}
+@media (max-aspect-ratio: 16/10){ .hBambino .lbl{display:none} .hLivello{font-size:2.6vh}
+  .attr{width:22vh;height:22vh;font-size:10vh} .attr .nome{font-size:2vh;padding:.4vh 1.1vh} }
+.istruzione{display:flex;align-items:center;gap:2vh;padding:1.2vh 3vh .4vh;flex:none;position:relative;z-index:2}
+.istruzione .avatar{width:11vh;height:11vh}
+.istruzione .fumetto{flex:1;font-size:3vh}
+.pubblico{position:relative;z-index:2;align-self:center;background:var(--oro);color:var(--ink);font-size:2.4vh;font-weight:900;padding:.8vh 2.4vh;border-radius:3vh;box-shadow:0 .5vh 0 rgba(0,0,0,.3);margin:.6vh 0 0;text-align:center;max-width:92vw}
+#stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;padding:.8vh 2.5vh 1.6vh;min-height:0;z-index:1}
+.tasti{display:flex;gap:1.4vh;flex-wrap:wrap;justify-content:center}
+.tasti button{width:11vh;height:11vh;border-radius:2.2vh;background:#fff;font-size:6vh;font-weight:900;color:var(--ink);box-shadow:0 .7vh 0 rgba(0,0,0,.35)}
+.tasti button.sbagliato{background:#fecaca}
+.tasti button.giusto{background:var(--verde);color:#fff}
+.tasti button[disabled]{opacity:.45}
+.capito{animation:pulsaS 1s infinite}
+.frase{background:#fff;border-radius:2vh;padding:1vh 3vh;font-size:4vh;font-weight:900;box-shadow:0 .6vh 0 rgba(0,0,0,.3);text-align:center}
+.aiutoOn{animation:pulsaS .8s infinite;outline:.8vh solid var(--verde);outline-offset:.5vh}
+
+/* cornice del 10 (2 file da 5) */
+.cornice10{display:grid;grid-template-columns:repeat(5,9vh);gap:1vh;background:#fff;padding:1.4vh;border-radius:2vh;border:.7vh solid var(--rosso);box-shadow:0 .8vh 0 rgba(0,0,0,.3)}
+.cornice10 i{width:9vh;height:9vh;border-radius:1.4vh;border:.4vh dashed #9ca3af;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:5.6vh;line-height:1}
+.cornice10 i.pre{background:#fde68a;border:.4vh solid #d97706}
+.cornice10 i.piena{background:#fee2e2;border:.4vh solid var(--rosso)}
+.sopra{color:#fff;font-size:3vh;font-weight:900;text-align:center;margin-top:.6vh}
+
+/* --- 1. nastro --- */
+.nastro{position:relative;width:100%;height:21vh;flex:none;background:linear-gradient(180deg,#4b5563,#1f2937);border-radius:3vh;border:.6vh solid #9ca3af;overflow:hidden}
+.nastro::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7vh,rgba(255,255,255,.14) 7vh 7.8vh);animation:scorri 1.2s linear infinite}
+@keyframes scorri{from{background-position:0 0}to{background-position:7.8vh 0}}
+.oggetto{position:absolute;top:50%;left:0;width:15vh;height:15vh;margin-top:-7.5vh;padding:0;background:none;touch-action:none;will-change:transform}
+.oggetto svg{width:100%;height:100%;pointer-events:none}
+.zonaPacco{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;gap:5vh}
+.pacco{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pacco svg{height:36vh;width:auto}
+.sottoPacco{background:#fff;border-radius:1.6vh;padding:.6vh 2vh;font-size:3vh;font-weight:900;margin-top:1vh;box-shadow:0 .5vh 0 rgba(0,0,0,.3)}
+.volante{position:fixed;z-index:85;pointer-events:none;transition:all .55s cubic-bezier(.4,1.4,.6,1)}
+.volante svg{width:100%;height:100%}
+
+/* --- 2. etichette --- */
+.officina{display:flex;gap:3vh;width:100%;flex:1;min-height:0;align-items:stretch}
+.scatolaG{flex:1.25;position:relative;background:linear-gradient(180deg,#fef3c7,#fde68a);border:.9vh solid #b45309;border-radius:2.5vh;box-shadow:inset 0 -2vh 0 rgba(180,83,9,.15)}
+.scatolaG .lbl{position:absolute;top:-2.4vh;left:2vh;background:#fff;border-radius:1.2vh;padding:.3vh 1.4vh;font-size:2.2vh;font-weight:900;border:.3vh solid #b45309;z-index:2}
+.giocattolo{position:absolute;transform:translate(-50%,-50%);font-size:9vh;background:none;padding:0;line-height:1;width:12vh;height:12vh;display:flex;align-items:center;justify-content:center;border-radius:2vh}
+.giocattolo.seg{background:rgba(34,197,94,.28);outline:.5vh solid var(--verde)}
+.giocattolo.spento{opacity:.28}
+.giocattolo .nr{position:absolute;left:50%;top:-2.4vh;transform:translateX(-50%);background:var(--blu);color:#fff;font-size:3vh;font-weight:900;border-radius:1vh;padding:0 1vh;line-height:1.3}
+.etiBox{position:absolute;right:2vh;bottom:2vh;background:#fff;border:.5vh dashed var(--rosso);border-radius:1.4vh;padding:.4vh 2.4vh;font-size:9vh;font-weight:900;color:var(--rosso);transform:rotate(-6deg);box-shadow:0 .6vh 0 rgba(0,0,0,.25);z-index:3;font-family:Arial,Helvetica,sans-serif}
+.macchina{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;background:linear-gradient(180deg,#64748b,#334155);border-radius:3vh;border:.6vh solid #1e293b;padding:1.4vh;position:relative}
+.ordine{background:#fff;border-radius:1.6vh;padding:.6vh 2vh;font-size:3vh;font-weight:900;display:flex;align-items:center;gap:1.4vh;border:.4vh solid var(--oro2)}
+.ordine .em{font-size:5.5vh;line-height:1}
+.ordine .num{font-size:6vh;color:var(--rosso);font-family:Arial,Helvetica,sans-serif}
+.ordine .num.tratt{color:#fff;-webkit-text-stroke:.35vh var(--rosso)}
+.display{display:flex;gap:1vh;background:#022c22;padding:1vh 2vh;border-radius:1.6vh;border:.5vh solid #000}
+.display i{width:10vh;height:12.5vh;background:#064e3b;color:#4ade80;font-style:normal;font-size:10.5vh;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:1vh;font-family:Arial,Helvetica,sans-serif;line-height:1}
+.tasti.cifre{max-width:62vh}
+.tasti.cifre button{width:10vh;height:9.5vh;font-size:5.6vh;font-family:Arial,Helvetica,sans-serif}
+.etichettaOut{position:absolute;left:50%;top:36%;transform:translate(-50%,4vh) scale(.6);opacity:0;background:#fff;border:.5vh dashed #b45309;border-radius:1.2vh;padding:.4vh 3vh;font-size:9vh;font-weight:900;transition:all .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none;font-family:Arial,Helvetica,sans-serif;z-index:4}
+.etichettaOut.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.etichettaOut.storta{color:var(--rosso);transform:translate(-50%,0) rotate(-12deg)}
+
+/* --- 3. ghirlanda --- */
+.salaAlbero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;flex:1;min-height:0;width:100%}
+.ghirlanda{position:relative;display:flex;flex-direction:column;align-items:stretch;background:rgba(255,255,255,.1);border-radius:3vh;padding:1.6vh 2.4vh 1.2vh;min-width:50vh}
+.ramo{height:3.4vh;border-radius:2vh;background:repeating-linear-gradient(115deg,#15803d 0 1.2vh,#166534 1.2vh 2vh,#22c55e 2vh 2.6vh);box-shadow:0 .5vh 0 rgba(0,0,0,.3)}
+.posti{display:flex;gap:1vh;justify-content:center}
+.posto{width:9.6vh;display:flex;flex-direction:column;align-items:center}
+.posto .gancio{width:.5vh;height:2.4vh;background:#fbbf24}
+.pallina{width:8.6vh;height:8.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 9%,var(--c) 38%,var(--s) 100%);box-shadow:0 .6vh 1vh rgba(0,0,0,.35);position:relative;flex:none}
+.pallina::before{content:'';position:absolute;left:50%;top:-1.2vh;width:2.6vh;height:1.6vh;margin-left:-1.3vh;background:#d4d4d8;border-radius:.5vh .5vh 0 0}
+.pallina.vuota{background:rgba(255,255,255,.06);border:.5vh dashed rgba(255,255,255,.7);box-shadow:none}
+.pallina.vuota::before{display:none}
+.posto .n{font-size:2.6vh;color:#fff;margin-top:.5vh;font-weight:900}
+.posto.nuova .pallina{animation:appesa .45s}
+@keyframes appesa{0%{transform:translateY(-3vh) scale(.6)}70%{transform:translateY(.6vh)}100%{transform:none}}
+.bPallina{background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:.6vh}
+.bPallina .pallina{width:13vh;height:13vh}
+.bPallina .pallina::before{display:none}
+.bPallina span{background:#fff;border-radius:1.2vh;padding:.3vh 1.4vh;font-size:2.6vh;font-weight:900;box-shadow:0 .4vh 0 rgba(0,0,0,.3)}
+.ritmoBox{display:inline-flex;gap:.8vh;align-items:center;vertical-align:middle;border:.5vh solid var(--verde);border-radius:2vh;padding:.6vh 1vh;margin:0 1vh}
+.ritmoBox .pallina{width:5.4vh;height:5.4vh}
+.ritmoBox .pallina::before{display:none}
+
+/* --- 4. stendino --- */
+.cortile{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;gap:1.2vh}
+.stendino{position:relative;height:25vh;flex:none;display:flex;justify-content:space-around;align-items:flex-start;padding:2.2vh 3vh 0;background:rgba(255,255,255,.08);border-radius:3vh}
+.filo{position:absolute;left:1.5vh;right:1.5vh;top:3.2vh;height:.7vh;background:#f1f5f9;border-radius:1vh;box-shadow:0 .3vh 0 rgba(0,0,0,.3)}
+.paio{position:relative;display:flex;gap:.4vh;width:21vh;height:21vh;justify-content:center;align-items:flex-start;border:.4vh dashed rgba(255,255,255,.4);border-radius:1.6vh;padding-top:.6vh}
+.paio.pieno{border-color:transparent}
+.paio .gu{width:9.6vh;height:12vh;position:relative}
+.paio .gu svg{width:100%;height:100%}
+.paio .gu::before{content:'';position:absolute;left:50%;top:-.8vh;width:1.4vh;height:3.4vh;margin-left:-.7vh;background:#d97706;border-radius:.4vh;z-index:2;box-shadow:0 .2vh 0 rgba(0,0,0,.3)}
+.paio .conta{position:absolute;bottom:.4vh;left:50%;transform:translateX(-50%);font-size:3.4vh;font-weight:900;background:var(--oro);border-radius:1.4vh;padding:0 1.6vh;box-shadow:0 .4vh 0 rgba(0,0,0,.3)}
+.paio.nuovo .gu{animation:appesa .5s}
+.cesto{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.2vh 2vh;background:repeating-linear-gradient(45deg,#c08a4a 0 1.6vh,#a16207 1.6vh 3.2vh);border-radius:3vh 3vh 7vh 7vh;border:.8vh solid #713f12;padding:1.4vh 3vh;position:relative}
+.cesto.spento{filter:grayscale(.6) brightness(.75)}
+.guanto{width:13.5vh;height:16.5vh;padding:.4vh;background:rgba(255,255,255,.15);border-radius:2vh}
+.guanto svg{width:100%;height:100%;pointer-events:none}
+.guanto.sel{outline:.8vh solid var(--oro);background:rgba(255,255,255,.55);transform:translateY(-1vh)}
+.guanto.gemello{animation:lampeggia .5s 4}
+.domS{flex:none}
+
+/* --- 5. tombola --- */
+.salaTombola{display:flex;gap:5vh;width:100%;flex:1;min-height:0;align-items:center;justify-content:center}
+.estrazione{display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.cartellino{color:#fff;font-size:2.8vh;font-weight:900}
+.palla{width:36vh;height:36vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fef9c3 55%,#fde68a);border:1vh solid var(--rosso);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-weight:900;position:relative;box-shadow:0 1vh 2vh rgba(0,0,0,.45)}
+.palla.scuoti{animation:scuoti .7s}
+@keyframes scuoti{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.palla .cif{font-size:19vh;color:var(--rosso);line-height:1;font-family:Arial,Helvetica,sans-serif}
+.palla .ind{font-size:3.4vh;padding:0 3vh;color:var(--notte2);line-height:1.25}
+.palla .indA{font-size:3.6vh;color:var(--rosso);margin-top:1vh;display:flex;align-items:center;gap:1vh}
+.palla .vuotaP{font-size:12vh}
+.pSparsi{position:relative;width:24vh;height:24vh}
+.pSparsi i{position:absolute;width:4.4vh;height:4.4vh;margin:-2.2vh 0 0 -2.2vh;border-radius:50%;background:var(--rosso);color:#fff;font-style:normal;font-size:2.4vh;display:flex;align-items:center;justify-content:center}
+.cMini{display:grid;grid-template-columns:repeat(5,4.2vh);gap:.6vh;background:#fff;padding:.8vh;border:.4vh solid var(--ink);border-radius:1vh}
+.cMini i{width:4.2vh;height:4.2vh;border-radius:50%;border:.3vh solid #cbd5e1;font-style:normal;font-size:2.2vh;display:flex;align-items:center;justify-content:center;color:#fff}
+.cMini i.on{background:var(--rosso);border-color:#7f1d1d}
+.dado{display:grid;grid-template-columns:repeat(3,5vh);grid-template-rows:repeat(3,5vh);gap:.8vh;background:#fff;padding:1.4vh;border-radius:2.4vh;border:.6vh solid var(--ink);box-shadow:0 .6vh 0 rgba(0,0,0,.25)}
+.dado i{border-radius:50%}
+.dado i.on{background:var(--ink)}
+.dotsInl{display:inline-flex;gap:.5vh;flex-wrap:wrap;max-width:16vh;justify-content:center}
+.dotsInl i{width:2.4vh;height:2.4vh;border-radius:50%;background:var(--rosso)}
+.cartella{background:#fff7ed;border:.9vh solid #b91c1c;border-radius:2.4vh;padding:1.6vh 2vh;display:flex;flex-direction:column;gap:1.4vh;align-items:center;box-shadow:0 1vh 0 rgba(0,0,0,.3)}
+.cartella .tt{font-size:3vh;font-weight:900;color:#b91c1c}
+.cartella .riga{display:flex;gap:1.2vh}
+.cartella button.c{width:14vh;height:16vh;background:#fff;border:.5vh solid #fca5a5;border-radius:1.4vh;font-size:10vh;font-weight:900;color:var(--ink);position:relative;font-family:Arial,Helvetica,sans-serif;padding:0}
+.cartella .c .fagiolo{position:absolute;left:50%;top:50%;width:10vh;height:6.6vh;transform:translate(-50%,-50%) rotate(-25deg);background:radial-gradient(ellipse at 35% 35%,#e7b98a,#8b5a2b 60%,#5b3716);border-radius:50%;box-shadow:0 .6vh .8vh rgba(0,0,0,.4);animation:cade .35s}
+@keyframes cade{0%{transform:translate(-50%,-160%) rotate(-25deg) scale(1.4);opacity:0}100%{transform:translate(-50%,-50%) rotate(-25deg)}}
+.cinquina{display:flex;gap:1vh}
+.cinquina i{width:3.4vh;height:3.4vh;border-radius:50%;border:.4vh solid #b91c1c}
+.cinquina i.on{background:#b91c1c}
+
+/* ---------- marachelle ---------- */
+.indovinello{font-size:4.2vh!important;color:var(--notte2);max-width:72vw}
+.visInd{font-size:6vh;letter-spacing:.4vh;line-height:1.2}
+.soluzione{font-size:12vh;font-weight:900;color:var(--rosso);line-height:1;display:flex;align-items:center;gap:2vh}
+
+/* ---------- finale: le 10 renne ---------- */
+#sFinale{color:#fff}
+.finaleBox{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;gap:4vh;padding:2vh 3vh}
+.renneBox{display:flex;flex-direction:column;align-items:center;gap:2vh;background:rgba(11,29,58,.6);border-radius:3vh;padding:2.4vh;border:.5vh solid var(--oro)}
+.renne{display:grid;grid-template-columns:repeat(5,12vh);gap:1.2vh}
+.renne i{height:12vh;border-radius:2vh;background:rgba(255,255,255,.08);border:.4vh dashed rgba(255,255,255,.45);font-style:normal;font-size:8.5vh;display:flex;align-items:center;justify-content:center;filter:grayscale(1) opacity(.3);transition:all .4s}
+.renne i.on{filter:none;background:rgba(255,200,61,.25);border:.4vh solid var(--oro);animation:pulsaS .6s 2}
+.slittaSvg{width:56vh}
+.slittaSvg svg{width:100%;height:auto}
+.domandaBox{flex:1;max-width:80vh;display:flex;flex-direction:column;align-items:center;gap:2.2vh}
+.domanda{background:#fff;color:var(--ink);border-radius:3vh;padding:2.2vh 3vh;font-size:4vh;font-weight:900;text-align:center;border:.7vh solid var(--oro);line-height:1.25}
+.lampo{min-height:16vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;font-size:14vh;font-weight:900;color:var(--oro);text-shadow:0 .8vh 0 var(--rosso)}
+.scrittaSalvo{font-size:8vh;font-weight:900;color:var(--oro);text-shadow:0 .7vh 0 var(--rosso),0 0 3vh #fff;text-align:center;line-height:1.05}
+.volo{position:fixed;right:-70vh;top:52vh;z-index:76;pointer-events:none;display:flex;align-items:flex-end;animation:vola 6s ease-in-out forwards}
+.volo .tiro{font-size:9vh;line-height:1;letter-spacing:-1vh}
+.volo .sl{width:34vh}
+.volo .sl svg{width:100%;height:auto}
+@keyframes vola{0%{transform:translate(0,0)}100%{transform:translate(-200vw,-60vh)}}
+
+/* ---------- fine: carta del 10 ---------- */
+#sFine{align-items:center;justify-content:flex-start;padding:2vh 3vh;gap:1.6vh;color:#fff;overflow:auto}
+#sFine > *{position:relative;z-index:2}
+#sFine h1{margin:0;font-size:6.4vh;color:var(--oro);text-shadow:0 .5vh 0 var(--rosso)}
+.carte10{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vh;width:min(150vh,96vw)}
+.carta10{background:#fff;color:var(--ink);border-radius:2.4vh;padding:1.2vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;min-height:19vh;text-align:center;border:.5vh solid var(--oro)}
+.carta10 .vis{font-size:8.5vh;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;gap:1vh}
+.carta10 .txt{font-size:2.3vh;font-weight:900}
+.cifreBox{display:flex;gap:.8vh}
+.cifreBox b{width:7vh;height:9vh;border:.5vh solid var(--ink);border-radius:1.2vh;display:flex;align-items:center;justify-content:center;font-size:7vh;font-family:Arial,Helvetica,sans-serif}
+.amici{font-size:2.9vh;line-height:1.25;font-weight:900;color:#16a34a}
+.bonus{display:flex;gap:2vh;flex-wrap:wrap;justify-content:center}
+.bonus .btn{font-size:3vh}
+.notaWW{font-size:2vh;color:#fde68a;text-transform:none}
+
+/* ---------- overlay, toast ---------- */
+#ovl{position:fixed;inset:0;background:rgba(11,29,58,.72);display:none;align-items:center;justify-content:center;z-index:50}
+#ovl.on{display:flex}
+.carta{background:#fff;border-radius:4vh;padding:3vh 5vh;max-width:92vw;max-height:94vh;overflow:auto;text-align:center;border:1vh solid var(--oro);box-shadow:0 0 6vh rgba(255,200,61,.5);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
+.carta h2{margin:0;font-size:5vh;color:var(--notte2)}
+.carta p{margin:0;font-size:3.3vh;font-weight:900;line-height:1.3}
+.carta .nota{font-size:2.2vh;font-weight:400;text-transform:none;color:#475569}
+.consigliato{outline:.7vh solid var(--oro);outline-offset:.5vh}
+.consigliato::after{content:" ★"}
+.regaloG{width:40vh;max-width:70vw}
+.regaloG svg{width:100%;height:auto}
+#toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#fff;border:.7vh solid var(--verde);border-radius:3vh;padding:2vh 4vh;font-size:4vh;font-weight:900;z-index:60;transition:all .25s;display:flex;align-items:center;gap:2vh;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.ko{border-color:var(--arancio)}
+#toast .em{font-size:7vh}
+#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:70}
+.ingranaggio{position:fixed;right:1.5vh;bottom:1.5vh;z-index:40;width:6vh;height:6vh;font-size:3.2vh;opacity:.6}
+.pannello{align-items:stretch;text-transform:none;text-align:left;min-width:70vw}
+.pannello h2{text-transform:uppercase}
+.pannello label{font-size:2.3vh;font-weight:700}
+.pannello input[type=text]{font-size:2.3vh;padding:1vh;border-radius:1vh;border:.3vh solid #94a3b8;width:100%}
+.pannello .vai{display:flex;gap:1vh;flex-wrap:wrap}
+.pannello .vai button{font-size:2.2vh;padding:1vh 1.4vh;border-radius:1.2vh;font-weight:900;background:var(--viola);color:#fff}
+.pannello .btn{font-size:2.4vh;padding:1.2vh 2vh}
+</style>
+</head>
+<body>
+
+<!-- COPERTINA -->
+<section id="sIntro" class="screen bgNeve on">
+  <div class="nevica"></div>
+  <div class="introBox">
+    <div>
+      <div class="titolo">LA FABBRICA DI <span class="dieci">DIECI</span></div>
+      <div class="sottotitolo">ESCAPE ROOM DEL NUMERO 10</div>
+    </div>
+    <div class="introRow">
+      <div class="avatar cornice" data-img="dieci" style="width:28vh;height:28vh"></div>
+      <div class="fumetto grande" id="introMsg">CIAO BAMBINI! SONO DIECI, L'ELFO PIÙ ALTO DEL POLO NORD. GUARDATEMI BENE: IO SONO DRITTO DRITTO COME L'1 E LA MIA GHIRLANDA È ROTONDA COME LO 0. INSIEME FACCIAMO 10! STANOTTE PASTICCIO, IL GATTO DELLA FABBRICA, HA RINCORSO UN GOMITOLO E HA SCHIACCIATO IL GRANDE BOTTONE ROSSO: TUTTE LE MACCHINE SONO IMPAZZITE! LA SLITTA DI BABBO NATALE È VUOTA E SERVONO 15 REGALI, UNO PER OGNUNO DI VOI. MI AIUTATE?</div>
+      <div class="avatar scena" data-img="fabbrica" style="width:30vh;height:30vh"></div>
+    </div>
+    <div class="row">
+      <button class="btn oro big" id="btnAscoltaIntro">🔊 ASCOLTA</button>
+      <button class="btn verde big" id="btnParti">🎁 ENTRIAMO!</button>
+      <button class="btn blu big hidden" id="btnContinua">↻ CONTINUA</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA DELLA FABBRICA -->
+<section id="sMappa" class="screen bgNeve" data-bg="sfondo">
+  <div class="velo"></div>
+  <div class="nevica"></div>
+  <div class="barraMappa">
+    <div class="avatar cornice" data-img="dieci" style="width:9vh;height:9vh"></div>
+    <div class="tit">LA FABBRICA DI DIECI<small id="mappaSotto"></small></div>
+    <div class="giroBadge" id="giroBadge"></div>
+  </div>
+  <div id="mapArea"></div>
+  <div class="tabellone" id="tabellone"></div>
+</section>
+
+<!-- REPARTO -->
+<section id="sGioco" class="screen bgNeve" data-bg="sfondo">
+  <div class="velo" style="background:rgba(11,29,58,.62)"></div>
+  <header class="barra">
+    <div class="badgeA" id="hIcona"></div>
+    <div class="hTitolo" id="hTitolo"></div>
+    <div class="hBambino" id="hBambino"></div>
+    <div class="hLivello" id="hLivello"></div>
+    <button class="tondo" id="hMappa" title="TORNA ALLA MAPPA">🗺️</button>
+  </header>
+  <div class="istruzione">
+    <div class="avatar cornice" data-img="dieci"></div>
+    <div class="fumetto" id="istr"></div>
+    <button class="tondo" id="btnAscolta" style="width:10vh;height:10vh;font-size:5vh">🔊</button>
+  </div>
+  <div class="pubblico" id="pubblico"></div>
+  <main id="stage"></main>
+</section>
+
+<!-- GRAN FINALE: LE 10 RENNE -->
+<section id="sFinale" class="screen bgNeve" data-bg="slitta">
+  <div class="velo"></div>
+  <div class="nevica"></div>
+  <div class="finaleBox">
+    <div class="renneBox" id="renneBox"></div>
+    <div class="domandaBox" id="domandaBox"></div>
+  </div>
+</section>
+
+<!-- FINE: LA CARTA DEL 10 -->
+<section id="sFine" class="screen bgNeve" data-bg="slitta">
+  <div class="velo" style="position:fixed;background:rgba(11,29,58,.62)"></div>
+  <h1>BUON NATALE!</h1>
+  <div class="introRow">
+    <div class="avatar cornice" data-img="dieci" style="width:15vh;height:15vh"></div>
+    <div class="fumetto grande" id="fineMsg">GRAZIE BAMBINI! CON I VOSTRI 15 REGALI LA SLITTA È PARTITA. ECCO LA CARTA D'IDENTITÀ DEL NUMERO 10!</div>
+    <button class="tondo" id="btnAscoltaFine" style="width:10vh;height:10vh;font-size:5vh">🔊</button>
+  </div>
+  <div class="carte10" id="carte10"></div>
+  <div class="col" style="gap:1vh">
+    <div style="font-size:3vh;font-weight:900;color:var(--oro)">🎁 I PACCHI BONUS</div>
+    <div class="bonus" id="bonus"></div>
+    <div class="notaWW" id="notaWW"></div>
+  </div>
+  <button class="btn blu" id="btnFineMappa">🗺️ TORNA ALLA MAPPA</button>
+</section>
+
+<div id="ovl"></div>
+<div id="toast"></div>
+<canvas id="coriandoli"></canvas>
+<button class="tondo ingranaggio" id="btnMaestra" title="PANNELLO DELLA MAESTRA (TASTO M)">⚙</button>
+
+<script>
+'use strict';
+/* =====================================================================
+   CONFIGURAZIONE – la maestra può modificare questi valori
+   ===================================================================== */
+const LINK_WORDWALL = {
+  amici:    'https://wordwall.net/it/resource/126093526?wwmethod=link&wwref=keq7vwdiiohc38p850ak',   // pacco bonus 1 – «AMICI DEL 10?» (Coppia o nessuna coppia)
+  quiz:     'https://wordwall.net/it/resource/126093900?wwmethod=link&wwref=5evvb8z65vt9pchjkk1l',   // pacco bonus 2 – «IL QUIZ DELLA SLITTA» (Telequiz)
+  sequenza: 'https://wordwall.net/it/resource/126093956?wwmethod=link&wwref=453pl2nwsoqs3losfvr8'    // pacco bonus 3 – «IN FILA PER LA SLITTA» (Metti in sequenza)
+};
+const IMMAGINI = {   // file nella stessa cartella di questo HTML (va bene anche «nome..png» o .jpg)
+  sfondo:'1. sfondo_polo_nord.png', dieci:'2. dieci_elfo.png', fabbrica:'3. fabbrica_pasticcio.png', slitta:'4. slitta_in_volo.png',
+  rep1:'5. reparto_1_nastro.png', rep2:'6. reparto_2_etichette.png', rep3:'7. reparto_3_ghirlanda.png',
+  rep4:'8. reparto_4_stendino.png', rep5:'9. reparto_5_tombola.png', gatto:'10. pasticcio_gatto.png'
+};
+
+/* =====================================================================
+   DATI DEI REPARTI
+   ===================================================================== */
+const ATTR = [
+  {nome:'IL NASTRO DEI REGALI',          tipo:'nastro',    icona:'🎁', col:'#dc2626', pos:[11,58],
+   pubblico:'🖐️ PUBBLICO: CONTATE CON LE DITA I REGALI CHE FINISCONO NEL PACCO'},
+  {nome:'LA MACCHINA DEI NUMERI',        tipo:'etichette', icona:'🏷️', col:'#3b82f6', pos:[30,31],
+   pubblico:'🤫 PUBBLICO: CONTATE IN SILENZIO I GIOCATTOLI, POI SCRIVETE IL NUMERO NELL\'ARIA CON IL DITO'},
+  {nome:'LA GHIRLANDA DELL\'ALBERO',     tipo:'ghirlanda', icona:'🎄', col:'#16a34a', pos:[50,63],
+   pubblico:'🗣️ PUBBLICO: SOTTOVOCE, DITE I COLORI DEL RITMO'},
+  {nome:'LO STENDINO DEI GUANTI',        tipo:'stendino',  icona:'🧤', col:'#8b5cf6', pos:[70,31],
+   pubblico:'✌️ PUBBLICO: CONTATE SOTTOVOCE DI 2 IN 2: 2, 4, 6…'},
+  {nome:'LA TOMBOLA DEGLI ELFI',         tipo:'tombola',   icona:'🔢', col:'#f59e0b', pos:[89,58],
+   pubblico:'🖐️ PUBBLICO: MOSTRATE CON LE DITA IL NUMERO USCITO, IN SILENZIO'}
+];
+const TOT_BAMBINI = 15;
+const LIVELLI = ['', 'FACILE', 'MEDIO', 'SFIDA'];
+const STELLE = l => '⭐'.repeat(l);
+const MARACHELLE = [
+  [ {t:'PASTICCIO HA NASCOSTO UN REGALO SOTTO LA CODA! ERANO 10 REGALI, ADESSO NE VEDO 9. QUANTI REGALI HA NASCOSTO?', vis:'🎁🎁🎁🎁🎁<br>🎁🎁🎁🎁🐈', s:'1', v:'9 E 1 FANNO 10'},
+    {t:'SONO UN NUMERO SPECIALE: MI SCRIVO CON DUE CIFRE, UN 1 E UNO 0. CHI SONO?', vis:'1 + 0 = ?', s:'10', v:'PRIMA L\'1, POI LO 0'} ],
+  [ {t:'PASTICCIO SI È MANGIATO 3 BISCOTTI DI BABBO NATALE. ERANO 10: QUANTI BISCOTTI SONO RIMASTI?', vis:'🍪🍪🍪🍪🍪<br>🍪🍪 🐈😋', s:'7', v:'7 E 3 FANNO 10'},
+    {t:'PASTICCIO HA INVITATO 4 AMICI GATTI: ADESSO I GATTI SONO 5. QUANTE ORECCHIE CI SONO? CONTATE DI 2 IN 2!', vis:'🐱🐱🐱🐱🐱', s:'10', v:'2, 4, 6, 8, 10'} ]
+];
+const DOMANDE_FINALI = [
+  {t:'LE PRIME 5 RENNE ASPETTANO LA VOSTRA RISPOSTA! TUTTI INSIEME: 7 E QUANTO FANNO 10?', r:'3', v:'7 E 3 FANNO 10'},
+  {t:'ECCO LE ALTRE 5 RENNE! ULTIMA DOMANDA: QUANTE DITA ABBIAMO IN TUTTI E DUE I PIEDI?', r:'10', v:'5 E 5 FANNO 10'}
+];
+
+/* =====================================================================
+   UTILITÀ
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const rnd = n => Math.floor(Math.random()*n);
+const tra = (a,b) => a + rnd(b-a+1);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = a => a[rnd(a.length)];
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+let GEN = 0;                       // cambia a ogni schermata: ferma le animazioni rimaste indietro
+const vivo = g => g===GEN;
+function dotsInl(n){ return `<span class="dotsInl">${'<i></i>'.repeat(n)}</span>`; }
+function cornice10(n, pre=0, em='🎁'){
+  let h='<div class="cornice10">';
+  for(let k=0;k<10;k++){ const c = k<pre ? 'pre' : (k<pre+n ? 'piena' : ''); h+=`<i class="${c}">${c?em:''}</i>`; }
+  h+='</div>';
+  const extra=pre+n-10; if(extra>0) h+=`<div class="sopra">+ ${extra} ${em} IN PIÙ</div>`;
+  return h;
+}
+// posizioni sparse (in %) su una griglia con un po' di disordine
+function posSparse(n, cols=5, righe=4, x0=10, x1=90, y0=16, y1=84, j=7){
+  const celle=[]; for(let r=0;r<righe;r++) for(let c=0;c<cols;c++) celle.push([c,r]);
+  return shuffle(celle).slice(0,n).map(([c,r])=>[ x0 + c*((x1-x0)/(cols-1)) + (Math.random()-.5)*j, y0 + r*((y1-y0)/(righe-1)) + (Math.random()-.5)*j ]);
+}
+
+/* ---------- stato (salvato nel browser per non perdere i progressi) ---------- */
+const CHIAVE = 'escape10_fabbrica_dieci_v1';
+function statoNuovo(){
+  return {turno:0, fatte:[0,0,0,0,0], marachelle:[false,false], finito:false,
+          voce:true, autoLettura:true, voceDieci:'', links:Object.assign({},LINK_WORDWALL)};
+}
+let S = statoNuovo();
+function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(S)); }catch(e){} }
+function carica(){
+  try{ const t=localStorage.getItem(CHIAVE); if(t){ const o=JSON.parse(t); S=Object.assign(statoNuovo(),o);
+       const l=Object.assign({},LINK_WORDWALL); Object.keys(o.links||{}).forEach(k=>{ if(o.links[k]) l[k]=o.links[k]; }); S.links=l; return true; } }catch(e){}
+  return false;
+}
+const giro = () => Math.min(3, Math.floor(S.turno/5)+1);
+const bambino = () => Math.min(S.turno+1, TOT_BAMBINI);
+
+/* ---------- immagini con sostituto disegnato ---------- */
+const IMG_OK = {};
+function varianti(nome){ const b=nome.replace(/\.png$/i,''); return [nome, b+'..png', ' '+nome, b+'.PNG', b+'.jpg', b+'.jpeg']; }
+function precarica(){
+  Object.entries(IMMAGINI).forEach(([k,nome])=>{
+    const lista=varianti(nome);
+    (function prova(i){ if(i>=lista.length) return; const im=new Image();
+      im.onload=()=>{ IMG_OK[k]=lista[i]; idrata(document); }; im.onerror=()=>prova(i+1); im.src=lista[i]; })(0);
+  });
+}
+function idrata(root){
+  root.querySelectorAll('[data-img]').forEach(el=>{
+    const k=el.dataset.img, ok=IMG_OK[k];
+    const modo=(ok?'img:':'svg:')+k;
+    if(el.dataset.fatto===modo) return;
+    if(ok) el.innerHTML=`<img src="${ok}" alt="">`;
+    else if(SOSTITUTI[k]) el.innerHTML=SOSTITUTI[k]();
+    else return;
+    el.dataset.fatto=modo;
+  });
+  root.querySelectorAll('[data-ico]').forEach(el=>{ el.style.display = IMG_OK[el.dataset.ico] ? 'none' : ''; });
+  const conBg=[...root.querySelectorAll('[data-bg]')]; if(root.dataset && root.dataset.bg) conBg.push(root);
+  conBg.forEach(el=>{ const ok=IMG_OK[el.dataset.bg]; if(ok){ el.style.backgroundImage=`url("${ok}")`; el.style.backgroundSize='cover'; el.style.backgroundRepeat='no-repeat'; el.style.backgroundPosition='center'; } });
+}
+
+/* =====================================================================
+   DISEGNI SVG
+   ===================================================================== */
+let ID_SVG=0;
+function svgDieci(){   // l'elfo DIECI: dritto come l'1, con la ghirlanda rotonda come lo 0
+  return `<svg viewBox="0 0 130 130">
+    <path d="M30 34 L46 7 L58 34 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+    <path d="M46 7 Q37 4 31 12" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="30" cy="13" r="5.5" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="28" y="31" width="32" height="7" rx="3.5" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M32 45 L22 39 L32 51 Z M56 45 L66 39 L56 51 Z" fill="#fcd9b6" stroke="#b45309" stroke-width="1.5"/>
+    <circle cx="44" cy="47" r="12.5" fill="#fcd9b6" stroke="#b45309" stroke-width="1.5"/>
+    <circle cx="39.5" cy="45.5" r="2.2" fill="#1e1b2e"/><circle cx="48.5" cy="45.5" r="2.2" fill="#1e1b2e"/>
+    <path d="M38.5 51.5 Q44 56.5 49.5 51.5" fill="none" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="35" cy="51" r="2.6" fill="#fda4af" opacity=".8"/><circle cx="53" cy="51" r="2.6" fill="#fda4af" opacity=".8"/>
+    <rect x="32" y="59" width="24" height="44" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+    <path d="M32 62 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5" fill="none" stroke="#16a34a" stroke-width="3"/>
+    <rect x="32" y="80" width="24" height="6" fill="#1e1b2e"/><rect x="41" y="79" width="7" height="8" rx="1.5" fill="none" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="35" y="101" width="7" height="15" fill="#16a34a"/><rect x="46" y="101" width="7" height="15" fill="#16a34a"/>
+    <path d="M30 118 Q30 113 38 114 L43 114 L43 120 L32 120 Q27 120 28 116" fill="#7f1d1d"/><path d="M46 114 L53 114 Q60 113 60 118 Q61 120 56 120 L46 120 Z" fill="#7f1d1d"/>
+    <path d="M55 70 Q63 68 69 62" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/><circle cx="69" cy="62" r="4" fill="#fcd9b6"/>
+    <ellipse cx="96" cy="66" rx="23" ry="34" fill="none" stroke="#15803d" stroke-width="13"/>
+    <ellipse cx="96" cy="66" rx="23" ry="34" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="3 5"/>
+    <circle cx="76" cy="54" r="3.2" fill="#ef4444"/><circle cx="116" cy="62" r="3.2" fill="#ef4444"/><circle cx="83" cy="94" r="3.2" fill="#ef4444"/><circle cx="111" cy="88" r="3.2" fill="#fbbf24"/><circle cx="78" cy="78" r="3.2" fill="#fbbf24"/>
+    <path d="M96 33 L84 25 L84 39 Z M96 33 L108 25 L108 39 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="96" cy="33" r="4" fill="#b91c1c"/></svg>`;
+}
+function svgGatto(){
+  return `<svg viewBox="0 0 100 100">
+    <path d="M22 40 L18 10 L42 26 Z M78 40 L82 10 L58 26 Z" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/>
+    <path d="M24 34 L22 18 L34 27 Z M76 34 L78 18 L66 27 Z" fill="#fda4af"/>
+    <ellipse cx="50" cy="55" rx="36" ry="32" fill="#fb923c" stroke="#7c2d12" stroke-width="2.5"/>
+    <path d="M40 26 L42 36 M50 24 L50 35 M60 26 L58 36" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="37" cy="52" rx="7" ry="9" fill="#fff"/><ellipse cx="63" cy="52" rx="7" ry="9" fill="#fff"/>
+    <ellipse cx="39" cy="54" rx="3.5" ry="6" fill="#1e1b2e"/><ellipse cx="61" cy="54" rx="3.5" ry="6" fill="#1e1b2e"/>
+    <path d="M46 64 L54 64 L50 69 Z" fill="#ec4899"/>
+    <path d="M50 69 Q42 77 35 70 M50 69 Q58 77 65 70" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M20 62 L4 59 M20 67 L5 70 M80 62 L96 59 M80 67 L95 70" stroke="#7c2d12" stroke-width="1.8"/>
+    <circle cx="84" cy="88" r="10" fill="#3b82f6"/><path d="M76 84 Q84 92 92 84 M76 90 Q84 82 92 92" fill="none" stroke="#bfdbfe" stroke-width="1.8"/></svg>`;
+}
+function svgScena(tipo){
+  if(tipo==='fabbrica') return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;background:#1f2937">
+    <rect x="0" y="250" width="400" height="150" fill="#374151"/>
+    <g fill="none" stroke="#9ca3af" stroke-width="14"><circle cx="90" cy="110" r="42" stroke-dasharray="16 10"/><circle cx="300" cy="90" r="30" stroke-dasharray="12 9"/></g>
+    <rect x="40" y="200" width="320" height="40" rx="10" fill="#4b5563"/>
+    <g transform="rotate(-15 120 285)"><rect x="95" y="260" width="50" height="45" fill="#dc2626"/><rect x="115" y="260" width="10" height="45" fill="#fbbf24"/></g>
+    <g transform="rotate(20 260 300)"><rect x="235" y="280" width="50" height="40" fill="#22c55e"/><rect x="255" y="280" width="10" height="40" fill="#fff"/></g>
+    <g transform="translate(160 285) scale(.9)">${svgGatto().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <text x="200" y="380" text-anchor="middle" font-size="34" font-weight="900" fill="#fbbf24" font-family="Arial">TUTTO FERMO…</text></svg>`;
+  return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;background:#0b1d3a">
+    <circle cx="320" cy="80" r="40" fill="#fef9c3"/>
+    <g transform="translate(60 170)">${svgSlitta().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <text x="200" y="380" text-anchor="middle" font-size="34" font-weight="900" fill="#fbbf24" font-family="Arial">BUON NATALE!</text></svg>`;
+}
+function svgSlitta(){   // la slitta guarda verso sinistra (le renne tirano da sinistra)
+  return `<svg viewBox="0 0 300 160">
+    <rect x="110" y="20" width="56" height="48" fill="#22c55e" stroke="#14532d" stroke-width="3"/><rect x="132" y="20" width="12" height="48" fill="#fbbf24"/>
+    <rect x="170" y="30" width="50" height="38" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/><rect x="170" y="44" width="50" height="10" fill="#fff"/>
+    <rect x="140" y="0" width="40" height="30" fill="#ec4899" stroke="#831843" stroke-width="3"/><rect x="156" y="0" width="8" height="30" fill="#fff"/>
+    <path d="M60 60 Q60 40 80 40 L90 60 L250 60 Q262 60 262 74 L262 104 Q262 116 248 116 L96 116 Q70 116 60 90 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+    <path d="M100 80 L240 80" stroke="#fbbf24" stroke-width="5"/>
+    <path d="M30 136 L260 136 Q285 136 285 118" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+    <path d="M30 136 Q10 136 14 118 Q18 104 32 110" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+    <path d="M110 116 L104 136 M220 116 L226 136" stroke="#fbbf24" stroke-width="7"/></svg>`;
+}
+const SOSTITUTI = { dieci:svgDieci, gatto:svgGatto, fabbrica:()=>svgScena('fabbrica'), slitta:()=>svgScena('slitta') };
+
+const COL_P = ['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#f97316','#ec4899','#14b8a6'];
+function svgPacco(col, v=0){
+  const nastro=['#fff','#fbbf24','#16a34a'][v%3];
+  return `<svg viewBox="0 0 100 100"><rect x="16" y="40" width="68" height="50" rx="4" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+    <rect x="11" y="30" width="78" height="15" rx="3" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+    <rect x="45" y="30" width="10" height="60" fill="${nastro}"/><rect x="11" y="34" width="78" height="7" fill="${nastro}" opacity=".9"/>
+    <ellipse cx="38" cy="23" rx="12" ry="8" fill="none" stroke="${nastro}" stroke-width="5" transform="rotate(-20 38 23)"/><ellipse cx="62" cy="23" rx="12" ry="8" fill="none" stroke="${nastro}" stroke-width="5" transform="rotate(20 62 23)"/>
+    <circle cx="50" cy="28" r="5" fill="${nastro}"/></svg>`;
+}
+function svgCarbone(){
+  return `<svg viewBox="0 0 100 100"><path d="M18 62 L26 38 L48 28 L70 34 L84 54 L78 76 L52 84 L28 80 Z" fill="#1f2937" stroke="#000" stroke-width="3"/>
+    <path d="M34 44 L46 38 M60 44 L70 52 M38 66 L50 72" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/></svg>`;
+}
+function svgScatola(lbl){
+  return `<svg viewBox="0 0 200 190"><rect x="20" y="70" width="160" height="110" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+    <rect x="10" y="48" width="180" height="32" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="5"/>
+    <rect x="88" y="48" width="24" height="132" fill="#fbbf24"/>
+    <ellipse cx="74" cy="34" rx="26" ry="15" fill="none" stroke="#fbbf24" stroke-width="9" transform="rotate(-18 74 34)"/><ellipse cx="126" cy="34" rx="26" ry="15" fill="none" stroke="#fbbf24" stroke-width="9" transform="rotate(18 126 34)"/>
+    <circle cx="100" cy="44" r="10" fill="#f59e0b"/>
+    <circle cx="100" cy="128" r="34" fill="#fff" stroke="#7f1d1d" stroke-width="4"/>
+    <text x="100" y="146" text-anchor="middle" font-size="50" font-weight="900" fill="#1e1b2e" font-family="Arial">${lbl}</text></svg>`;
+}
+function svgRegalo(n, stato){   // tabellone: 'fatto' | 'corrente' | 'futuro'
+  if(stato==='fatto'){ const c=COL_P[n%COL_P.length];
+    return `<svg viewBox="0 0 80 80"><rect x="10" y="28" width="60" height="46" rx="4" fill="${c}" stroke="#fff" stroke-width="3"/><rect x="35" y="28" width="10" height="46" fill="#fff"/>
+      <ellipse cx="30" cy="20" rx="10" ry="6" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="20" rx="10" ry="6" fill="none" stroke="#fff" stroke-width="4"/>
+      <text x="40" y="62" text-anchor="middle" font-size="26" font-weight="900" fill="#1e1b2e" font-family="Arial" stroke="#fff" stroke-width="5" paint-order="stroke">${n}</text></svg>`; }
+  return `<svg viewBox="0 0 80 80"><rect x="10" y="28" width="60" height="46" rx="4" fill="rgba(255,255,255,.1)" stroke="${stato==='corrente'?'#ffc83d':'#9ca3af'}" stroke-width="4" stroke-dasharray="7 5"/>
+    <text x="40" y="62" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="Arial">${n}</text></svg>`;
+}
+function svgRegaloGrande(n){
+  const c=COL_P[n%COL_P.length];
+  return `<svg viewBox="0 0 300 230"><rect x="45" y="85" width="210" height="135" rx="10" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="5"/>
+    <rect x="35" y="60" width="230" height="38" rx="8" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="5"/>
+    <rect x="135" y="60" width="30" height="160" fill="#fbbf24"/>
+    <ellipse cx="115" cy="40" rx="32" ry="18" fill="none" stroke="#fbbf24" stroke-width="11" transform="rotate(-18 115 40)"/><ellipse cx="185" cy="40" rx="32" ry="18" fill="none" stroke="#fbbf24" stroke-width="11" transform="rotate(18 185 40)"/>
+    <circle cx="150" cy="54" r="13" fill="#f59e0b"/>
+    <rect x="70" y="128" width="160" height="62" rx="12" fill="#fff" stroke="#1e1b2e" stroke-width="4"/>
+    <text x="150" y="174" text-anchor="middle" font-size="42" font-weight="900" fill="#1e1b2e" font-family="Arial">N. ${n}</text></svg>`;
+}
+const MOTIVI = ['liscio','righe','pois','stella','cuore'];
+const COL_G = ['#ef4444','#3b82f6','#22c55e','#a855f7','#f97316','#eab308','#ec4899'];
+function svgGuanto(col, mot, flip){
+  const id='cg'+(++ID_SVG);
+  const forma='M22 84 L22 52 C12 50 6 40 10 32 C14 25 22 27 24 34 L24 24 C24 6 60 6 60 24 L60 84 Z';
+  let dis='';
+  if(mot==='righe') dis=[28,42,56,70].map(y=>`<rect x="0" y="${y}" width="80" height="6" fill="#fff"/>`).join('');
+  else if(mot==='pois') dis=[[33,22],[50,26],[38,40],[54,46],[30,60],[48,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.8" fill="#fff"/>`).join('');
+  else if(mot==='stella') dis=`<path d="M42 30 l5.5 11 l12 1.5 l-9 8 l2.4 12 l-10.9 -6 l-10.9 6 l2.4 -12 l-9 -8 l12 -1.5 z" fill="#fff"/>`;
+  else if(mot==='cuore') dis=`<path d="M42 66 C25 53 25 37 35 36 C39 36 42 40 42 43 C42 40 45 36 49 36 C59 37 59 53 42 66 Z" fill="#fff"/>`;
+  return `<svg viewBox="0 0 80 100"><defs><clipPath id="${id}"><path d="${forma}"/></clipPath></defs>
+    <g ${flip?'transform="translate(82,0) scale(-1,1)"':''}>
+    <path d="${forma}" fill="${col}"/><g clip-path="url(#${id})">${dis}</g>
+    <path d="${forma}" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="2.5"/>
+    <rect x="18" y="80" width="46" height="15" rx="5" fill="#f8fafc" stroke="rgba(0,0,0,.4)" stroke-width="2"/></g></svg>`;
+}
+
+/* =====================================================================
+   SUONI E VOCE
+   ===================================================================== */
+let AC=null;
+function ac(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
+function nota(f,d,tipo='sine',vol=.15,rit=0,f2=null){
+  const a=ac(); if(!a) return;
+  const t=a.currentTime+rit, o=a.createOscillator(), g=a.createGain();
+  o.type=tipo; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.05);
+}
+const SND = {
+  ok(){ nota(523,.15,'triangle'); nota(659,.15,'triangle',.18,.12); nota(784,.15,'triangle',.18,.24); nota(1047,.3,'triangle',.2,.36); },
+  ko(){ nota(260,.22,'sawtooth',.08); nota(200,.3,'sawtooth',.08,.18); },
+  pop(){ nota(900,.08,'square',.06,0,300); },
+  click(){ nota(1200,.04,'square',.04); },
+  campanelli(){ [2093,2637,2349,2794,2093,2637].forEach((f,i)=>nota(f,.18,'triangle',.08,i*.06)); },
+  stampa(){ for(let i=0;i<7;i++) nota(180+rnd(60),.04,'square',.05,i*.07); nota(880,.12,'triangle',.12,.55); },
+  molletta(){ nota(1600,.03,'square',.06); nota(500,.1,'triangle',.12,.04); },
+  estrai(){ for(let i=0;i<8;i++) nota(300+rnd(500),.05,'triangle',.06,i*.07); nota(1046,.2,'triangle',.15,.6); },
+  regalo(){ nota(600,.5,'sawtooth',.05,0,1400); nota(1568,.3,'triangle',.15,.5); },
+  fanfara(){ [523,523,523,659,784,659,784,1047].forEach((f,i)=>nota(f,.22,'triangle',.2,i*.16)); },
+  jingle(){   // Jingle Bells (melodia popolare del 1857, libera da diritti)
+    const E=659,G=784,C=523,D=587,F=698;
+    const m=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+    let t=0; m.forEach(([f,d])=>{ nota(f,d*.2,'triangle',.16,t); t+=d*.22; });
+  }
+};
+
+const PREF_VOCI = [/Isabella.*Natural/i, /Elsa.*Natural/i, /Diego.*Natural/i, /Giuseppe.*Natural/i, /italiano.*Natural/i, /^Google italiano$/i, /Federica/i, /Alice/i, /Elsa/i, /Luca/i, /Cosimo/i];
+let VOCI_IT = [];
+const voceDisponibile = () => ('speechSynthesis' in window);
+function caricaVoci(){ try{ VOCI_IT = speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)); }catch(e){ VOCI_IT=[]; } aggiornaAscolta(); }
+function voceDieci(){
+  if(S.voceDieci){ const v=VOCI_IT.find(x=>x.name===S.voceDieci); if(v) return v; }
+  for(const re of PREF_VOCI){ const v=VOCI_IT.find(x=>re.test(x.name)); if(v) return v; }
+  return VOCI_IT[0]||null;
+}
+function aggiornaAscolta(){
+  const on = S.voce && voceDisponibile();
+  ['#btnAscoltaIntro','#btnAscolta','#btnAscoltaFine'].forEach(id=>{ const b=$(id); if(b) b.classList.toggle('hidden', !on); });
+}
+function frasi(t){
+  const pulito = String(t).replace(/<br>/g,' ').replace(/[«»"“”]/g,'').replace(/N\.\s*(\d)/g,'numero $1').replace(/…/g,'.').replace(/:/g,',')
+    .replace(/\+/g,' più ').replace(/=/g,' fa ').replace(/[^\p{L}\p{N}\s.,!?'’]/gu,' ')
+    .replace(/\s+/g,' ').trim().toLowerCase();
+  return pulito.split(/(?<=[.!?])\s+/).filter(x=>x.replace(/[.,!?\s]/g,'')).map(x=>x.charAt(0).toUpperCase()+x.slice(1));
+}
+let FRASI_VIVE=[];   // tiene in memoria le frasi in lettura: senza, Chrome a volte le interrompe a metà
+function parla(t, forza=false){
+  if((!S.voce && !forza) || !voceDisponibile() || !t) return;
+  try{
+    speechSynthesis.cancel(); FRASI_VIVE=[];
+    const v=voceDieci(), naturale=!!v && /Natural|Online/i.test(v.name);
+    frasi(t).forEach(f=>{
+      const u=new SpeechSynthesisUtterance(f); u.lang='it-IT'; if(v) u.voice=v;
+      u.rate=.92; u.pitch = naturale ? 1 : 1.15;
+      u.onend=u.onerror=()=>{ FRASI_VIVE=FRASI_VIVE.filter(x=>x!==u); };
+      FRASI_VIVE.push(u); speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+function zitto(){ try{ if(voceDisponibile()) speechSynthesis.cancel(); }catch(e){} FRASI_VIVE=[]; }
+const staParlando = () => { try{ return voceDisponibile() && (speechSynthesis.speaking || speechSynthesis.pending); }catch(e){ return false; } };
+// aspetta che Dieci finisca di parlare (al massimo «max» millisecondi), poi ancora una breve pausa
+async function fineVoce(max=8000){
+  const t0=Date.now(); await wait(150);
+  while(staParlando() && Date.now()-t0<max) await wait(150);
+  await wait(250);
+}
+if(voceDisponibile()){ caricaVoci(); speechSynthesis.onvoiceschanged=caricaVoci; }
+
+/* ---------- toast, overlay, coriandoli ---------- */
+let toastT=null;
+function toast(em, testo, ko=false, ms=1800){
+  const t=$('#toast'); t.className=ko?'ko':''; t.innerHTML=`<span class="em">${em}</span><span>${testo}</span>`;
+  requestAnimationFrame(()=>t.classList.add('on')); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),ms);
+}
+function ovl(html){ const o=$('#ovl'); o.innerHTML=`<div class="carta">${html}</div>`; o.classList.add('on'); idrata(o); return o; }
+function chiudiOvl(){ $('#ovl').classList.remove('on'); $('#ovl').innerHTML=''; }
+function coriandoli(ms=3500){
+  const c=$('#coriandoli'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ffc83d','#ef4444','#22c55e','#3b82f6','#ffffff','#22d3ee','#ec4899'];
+  const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:5+Math.random()*7,a:Math.random()*6,c:pick(cols)}));
+  const fine=performance.now()+ms;
+  (function f(now){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1; x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();});
+    if(now<fine) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })(performance.now());
+}
+function fuochi(ms=4000){
+  const c=$('#coriandoli'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ffc83d','#ef4444','#22c55e','#3b82f6','#ec4899','#22d3ee','#fff'];
+  let P=[]; const fine=performance.now()+ms; let prossimo=0;
+  (function f(now){
+    if(now>prossimo && now<fine-800){ prossimo=now+450; const cx=c.width*(.15+Math.random()*.7), cy=c.height*(.12+Math.random()*.4), col=pick(cols);
+      for(let k=0;k<60;k++){ const a=k/60*Math.PI*2, v=2+Math.random()*4; P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col}); } }
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.l-=.012; x.globalAlpha=Math.max(0,p.l); x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,3.5,0,7); x.fill(); });
+    x.globalAlpha=1; P=P.filter(p=>p.l>0);
+    if(now<fine || P.length) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })(performance.now());
+}
+let BLOCCO=false;
+
+/* =====================================================================
+   SCHERMATE
+   ===================================================================== */
+function mostra(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); }
+
+/* ---------- copertina ---------- */
+function introInit(){
+  if(carica() && (S.turno>0 || S.finito)) $('#btnContinua').classList.remove('hidden');
+  $('#btnAscoltaIntro').onclick=()=>{ ac(); parla($('#introMsg').textContent); };
+  $('#btnParti').onclick=()=>{ ac(); S=Object.assign(statoNuovo(),{links:S.links,voce:S.voce,autoLettura:S.autoLettura,voceDieci:S.voceDieci}); salva(); SND.campanelli(); vaiMappa(true); };
+  $('#btnContinua').onclick=()=>{ ac(); vaiMappa(); };
+}
+
+/* ---------- mappa della fabbrica ---------- */
+function vaiMappa(primaVolta=false){
+  GEN++; zitto(); chiudiOvl(); BLOCCO=false; mostra('sMappa');
+  const g=giro(), tutti=S.turno>=TOT_BAMBINI;
+  $('#mappaSotto').textContent = S.finito ? 'LA SLITTA È PARTITA: BUON NATALE!' :
+    tutti ? 'TUTTI I REGALI SONO PRONTI: È L\'ORA DELLE RENNE!' : `TOCCA AL BAMBINO N. ${bambino()}: SCEGLI UN REPARTO ACCESO!`;
+  if(S.finito) $('#giroBadge').outerHTML=`<button class="btn oro" id="giroBadge">🏁 LA CARTA DEL 10</button>`;
+  else if(tutti) $('#giroBadge').outerHTML=`<button class="btn oro" id="giroBadge" style="animation:pulsaS 1.2s infinite">🦌 LE 10 RENNE!</button>`;
+  else $('#giroBadge').outerHTML=`<div class="giroBadge" id="giroBadge">GIRO ${g} DI 3<small>${STELLE(g)} ${LIVELLI[g]}</small></div>`;
+  if(S.finito) $('#giroBadge').onclick=vaiFine;
+  else if(tutti) $('#giroBadge').onclick=granFinale;
+  let html='';
+  ATTR.forEach((a,i)=>{
+    const accesa = !tutti && !S.finito && S.fatte[i] < g;
+    let stelle=''; for(let k=1;k<=3;k++) stelle+=`<i class="${S.fatte[i]>=k?'on':''}">${S.fatte[i]>=k?'★':''}</i>`;
+    html+=`<button class="attr ${accesa?'accesa':'fatta'}" data-i="${i}" data-bg="rep${i+1}" style="left:${a.pos[0]}%;top:${a.pos[1]}%;background-color:${a.col}">
+      <span data-ico="rep${i+1}">${a.icona}</span><span class="num">${i+1}</span>${accesa?'':'<span class="spunta">✅</span>'}
+      <span class="stelle">${stelle}</span><span class="nome">${a.nome}</span></button>`;
+  });
+  $('#mapArea').innerHTML=html;
+  let t='<span class="lbl">I REGALI<br>PER LA SLITTA</span>';
+  for(let k=1;k<=TOT_BAMBINI;k++){ const st = k<=S.turno ? 'fatto' : (k===S.turno+1 && !tutti ? 'corrente' : 'futuro'); t+=`<span class="b ${st}">${svgRegalo(k,st)}</span>`; }
+  t+='<span class="slittina">🛷</span>';
+  $('#tabellone').innerHTML=t;
+  idrata($('#sMappa'));
+  $('#mapArea').querySelectorAll('.attr').forEach(b=>b.onclick=()=>{
+    ac(); const i=+b.dataset.i;
+    if(S.finito){ toast('🛷','LA SLITTA È GIÀ PARTITA!'); return; }
+    if(tutti){ toast('🦌','È L\'ORA DELLE 10 RENNE!'); return; }
+    if(S.fatte[i]>=g){ toast('✅','IN QUESTO GIRO L\'ABBIAMO GIÀ FATTO: SCEGLI UN REPARTO ACCESO!',true,2400); return; }
+    cartaTurno(i);
+  });
+  if(primaVolta) parla('Ecco la fabbrica dei regali! Ci sono cinque reparti. Faremo tre giri: ogni volta i reparti diventano più difficili. Tocca al bambino numero uno: scegli un reparto acceso!');
+}
+
+/* ---------- chi tocca? ---------- */
+function cartaTurno(i){
+  const a=ATTR[i], cons=giro();
+  ovl(`<div style="font-size:9vh;line-height:1">${a.icona}</div>
+    <h2>TOCCA AL BAMBINO N. ${bambino()}!</h2><p style="color:var(--rosso)">${a.nome}</p>
+    <p class="nota">Maestra: scegli il livello (★ = consigliato per questo giro)</p>
+    <div class="row">${[1,2,3].map(l=>`<button class="btn ${['','verde','blu','viola'][l]} big ${l===cons?'consigliato':''}" data-l="${l}">${STELLE(l)} ${LIVELLI[l]}</button>`).join('')}</div>
+    <button class="btn bianco" id="annulla" style="font-size:2.4vh;box-shadow:none;border:.3vh solid #cbd5e1">✖ ANNULLA</button>`);
+  parla(`Tocca al bambino numero ${bambino()}! ${a.nome.toLowerCase()}.`);
+  $('#ovl').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ chiudiOvl(); avviaGioco(i, +b.dataset.l); });
+  $('#annulla').onclick=chiudiOvl;
+}
+
+/* ---------- avvio reparto ---------- */
+let GIOCO={i:0, liv:1}, ERR=0, AIUTO=null, SOLUZIONE=null;
+function avviaGioco(i, liv){
+  GEN++; zitto(); chiudiOvl(); BLOCCO=false;
+  GIOCO={i, liv}; ERR=0; AIUTO=null; SOLUZIONE=null;
+  $('#toast').classList.remove('on');
+  const a=ATTR[i];
+  mostra('sGioco');
+  const ic=$('#hIcona'); ic.dataset.bg='rep'+(i+1); ic.style.backgroundColor=a.col; ic.style.backgroundImage=''; ic.innerHTML=`<span data-ico="rep${i+1}">${a.icona}</span>`;
+  idrata($('#sGioco'));
+  $('#hTitolo').innerHTML=`${a.nome}<small>REPARTO N. ${i+1} · GIRO ${giro()}</small>`;
+  $('#hBambino').innerHTML=`🧒<span class="lbl"> BAMBINO</span> N. ${bambino()}`;
+  $('#hLivello').textContent = STELLE(liv);
+  $('#pubblico').textContent = a.pubblico;
+  $('#stage').innerHTML=''; document.querySelectorAll('.capito').forEach(e=>e.remove());
+  GIOCHI[a.tipo](liv);
+}
+let ISTR='';
+function istr(t){ if(t==null) return; ISTR=t; $('#istr').textContent=t; if(S.autoLettura) parla(t); }
+$('#btnAscolta').onclick=()=>parla(ISTR, true);
+$('#hMappa').onclick=()=>vaiMappa();
+function tastierino(valori, onPick){
+  const box=document.createElement('div'); box.className='tasti';
+  valori.forEach(n=>{ const b=document.createElement('button'); b.textContent=n; b.onclick=()=>{ if(BLOCCO) return; ac(); onPick(n,b); }; box.appendChild(b); });
+  return box;
+}
+function trema(el){ if(el){ el.classList.remove('trema'); void el.offsetWidth; el.classList.add('trema'); } }
+
+/* ---------- errori: riprova → aiuto → soluzione ---------- */
+function errore(el, suggerimento){
+  ERR++; SND.ko(); trema(el);
+  if(ERR===1){ toast('🤔', 'RIPROVA! '+suggerimento, true, 3000); parla('Riprova! '+suggerimento); }
+  else if(ERR===2){ const g=GEN; toast('💡', 'ECCO UN AIUTO!', true, 1800); parla('Ecco un aiuto! '+suggerimento);
+    if(AIUTO) Promise.all([wait(500), fineVoce(9000)]).then(()=>{ if(vivo(g) && AIUTO) AIUTO(); }); }
+  else { const g=GEN; BLOCCO=true; toast('👀', 'GUARDA BENE COME SI FA!', true, 1800); parla('Guarda bene come si fa!');
+    if(SOLUZIONE) Promise.all([wait(900), fineVoce(4000)]).then(()=>{ if(vivo(g) && SOLUZIONE) SOLUZIONE(); }); }
+}
+// dopo la soluzione mostrata dal gioco: il bambino ripete e prende comunque il regalo
+function hoCapito(frase){
+  const g=GEN; BLOCCO=true;
+  const b=document.createElement('button'); b.className='btn verde big capito'; b.textContent='👍 HO CAPITO!';
+  b.style.cssText='flex:none;font-size:3.6vh;padding:1.6vh 3vh';
+  b.onclick=()=>{ if(vivo(g)){ BLOCCO=false; b.remove(); successo('BRAVO! ECCO IL TUO REGALO!'); } };
+  $('#btnAscolta').after(b);
+  if(frase){ istr(frase+' RIPETILO AD ALTA VOCE!'); }
+}
+async function successo(msg='BRAVISSIMO!'){
+  const g=GEN; BLOCCO=true; SND.ok(); coriandoli(1400); toast('⭐',msg,false,1900);
+  parla(msg);
+  await Promise.all([wait(2300), fineVoce(9000)]); if(vivo(g)) turnoFinito();
+}
+
+/* ---------- fine del turno: il regalo sulla slitta ---------- */
+function turnoFinito(){
+  const i=GIOCO.i; zitto(); GEN++; BLOCCO=false;
+  const n=bambino();
+  S.fatte[i]=Math.min(3,S.fatte[i]+1); S.turno=Math.min(TOT_BAMBINI,S.turno+1); salva();
+  const mancano=TOT_BAMBINI-S.turno;
+  ovl(`<h2>🎁 REGALO N. ${n} SULLA SLITTA!</h2><p>BRAVO, BAMBINO N. ${n}!</p>
+    <div class="regaloG" id="rgl" style="transform:scale(.2);transition:transform .7s cubic-bezier(.3,1.5,.5,1)">${svgRegaloGrande(n)}</div>
+    <p>${mancano===0 ? 'ABBIAMO TUTTI E 15 I REGALI!' : (mancano===1 ? 'MANCA SOLO UN REGALO!' : `NE MANCANO ANCORA ${mancano}.`)}</p>
+    <button class="btn verde big" id="bAvanti">➜ AVANTI</button>`);
+  setTimeout(()=>{ const b=$('#rgl'); if(b){ b.style.transform='scale(1)'; SND.regalo(); setTimeout(SND.campanelli,500); } },300);
+  parla(`Regalo numero ${n} sulla slitta! ${mancano===0?'Abbiamo tutti e quindici i regali!':''}`);
+  $('#bAvanti').onclick=()=>{
+    if(S.turno>=TOT_BAMBINI) granFinale();
+    else if(S.turno===5 && !S.marachelle[0]) marachelle(0);
+    else if(S.turno===10 && !S.marachelle[1]) marachelle(1);
+    else vaiMappa();
+  };
+}
+
+/* ---------- le marachelle di Pasticcio: per tutta la classe ---------- */
+function marachelle(k, j=0){
+  GEN++; zitto(); BLOCCO=false;
+  const d=MARACHELLE[k][j], ultimo = j===MARACHELLE[k].length-1;
+  ovl(`<div class="introRow"><div class="avatar cornice" data-img="gatto" style="width:18vh;height:18vh"></div>
+      <div><h2>🐾 LE MARACHELLE DI PASTICCIO</h2><p class="nota">Per tutta la classe: si risponde in coro. Domanda ${j+1} di ${MARACHELLE[k].length}.</p></div></div>
+    <p class="indovinello">${d.t}</p>
+    ${d.vis?`<div class="visInd">${d.vis}</div>`:''}
+    <div class="soluzione hidden" id="sol">${d.s}<span style="font-size:3.4vh;color:var(--ink)">${d.v||''}</span></div>
+    <div class="row"><button class="tondo" id="iAscolta">🔊</button>
+      <button class="btn oro big" id="iSol">🤫 TUTTI INSIEME… SOLUZIONE!</button>
+      <button class="btn verde big hidden" id="iAvanti">✔ ${ultimo?'TORNIAMO ALLA FABBRICA':'ALTRA MARACHELLA'}</button></div>`);
+  const leggi=()=>parla('Le marachelle di Pasticcio! '+d.t+' Rispondete tutti insieme!', true);
+  if(S.voce) leggi();
+  $('#iAscolta').onclick=leggi;
+  $('#iSol').onclick=()=>{ $('#sol').classList.remove('hidden'); $('#iSol').classList.add('hidden'); $('#iAvanti').classList.remove('hidden'); SND.ok(); coriandoli(1200);
+    parla(`La risposta è ${d.s}! ${d.v||''}`); };
+  $('#iAvanti').onclick=()=>{ if(ultimo){ S.marachelle[k]=true; salva(); vaiMappa(); } else marachelle(k, j+1); };
+}
+
+/* ---------- gran finale: le 10 renne ---------- */
+let RENNE_ON=0;
+function renneHtml(){
+  return `<div class="renne">${Array.from({length:10},(_,k)=>`<i class="${k<RENNE_ON?'on':''}">🦌</i>`).join('')}</div>
+    <div class="slittaSvg">${svgSlitta()}</div>`;
+}
+function granFinale(){
+  GEN++; zitto(); chiudiOvl(); BLOCCO=false; mostra('sFinale'); idrata($('#sFinale'));
+  RENNE_ON=0; $('#renneBox').style.visibility=''; $('#renneBox').innerHTML=renneHtml();
+  domandaFinale(0);
+}
+function domandaFinale(q){
+  const d=DOMANDE_FINALI[q];
+  $('#domandaBox').innerHTML=`<div class="domanda">🦌 LE 10 RENNE · DOMANDA ${q+1} DI 2<br><span style="color:var(--rosso)">${d.t}</span></div>
+    <div class="lampo" id="lampo"></div>
+    <div class="row"><button class="btn oro big" id="fSol">✔ SOLUZIONE</button>
+      <button class="btn verde big hidden" id="fAvanti">➜ AVANTI</button></div>`;
+  parla('Tutta la classe! '+d.t, true);
+  $('#fSol').onclick=async()=>{
+    const g=GEN;
+    $('#lampo').innerHTML=`<span>${d.r}</span><span style="font-size:4vh;color:#fff;text-shadow:none">${d.v}</span>`;
+    $('#fSol').classList.add('hidden');
+    parla(`Giusto! ${d.v}! Arrivano cinque renne!`, true);
+    for(let k=0;k<5;k++){ await wait(350); if(!vivo(g)) return; RENNE_ON++; $('#renneBox').innerHTML=renneHtml(); SND.campanelli(); }
+    $('#fAvanti').classList.remove('hidden');
+  };
+  $('#fAvanti').onclick=()=>{ if(q<DOMANDE_FINALI.length-1) domandaFinale(q+1); else partenza(); };
+}
+function partenza(){
+  const g=GEN;
+  $('#domandaBox').innerHTML=`<div class="scrittaSalvo">5 + 5 = 10</div>
+    <div class="scrittaSalvo" style="font-size:5.5vh">10 RENNE PRONTE!</div>
+    <button class="btn rosso big" id="fVia" style="animation:pulsaS 1.2s infinite">🛷 VIA, SLITTA!</button>`;
+  parla('Cinque più cinque fa dieci! Dieci renne pronte. Contiamo insieme: tre, due, uno… via!', true);
+  $('#fVia').onclick=async()=>{
+    $('#fVia').disabled=true;
+    $('#renneBox').style.visibility='hidden'; $('#domandaBox').innerHTML='<div class="scrittaSalvo">VIA!</div>';
+    const v=document.createElement('div'); v.className='volo';
+    v.innerHTML=`<span class="tiro">🦌🦌🦌🦌🦌</span><span class="sl">${svgSlitta()}</span>`;
+    document.body.appendChild(v);
+    SND.jingle(); fuochi(6000); coriandoli(3000);
+    S.finito=true; salva();
+    await wait(6200); v.remove(); if(!vivo(g)) return;
+    $('#domandaBox').innerHTML=`<div class="scrittaSalvo">BUON NATALE!</div>
+      <div class="scrittaSalvo" style="font-size:5vh">LA SLITTA È PARTITA CON I VOSTRI 15 REGALI!</div>
+      <button class="btn oro big" id="fCarta">🏁 LA CARTA DEL 10</button>`;
+    parla('Buon Natale! La slitta è partita con i vostri quindici regali. Grazie bambini!', true);
+    $('#fCarta').onclick=vaiFine;
+  };
+}
+
+/* ---------- la carta d'identità del numero 10 ---------- */
+function vaiFine(){
+  GEN++; zitto(); chiudiOvl(); BLOCCO=false; mostra('sFine'); idrata($('#sFine'));
+  const carte=[
+    ['<span style="color:#dc2626;font-family:Arial">10</span>','IL NUMERO 10'],
+    ['<span style="font-size:6vh;color:#16a34a">DIECI</span>','SI SCRIVE COSÌ'],
+    [`<div style="transform:scale(.5);margin:-5.8vh -13.3vh">${cornice10(10,0,'●')}</div>`,'10 PALLINI: 5 E 5'],
+    [`<div style="width:12vh;height:12vh" class="avatar" data-img="dieci"></div>`,'L\'ELFO DIECI: DRITTO COME L\'1, ROTONDO COME LO 0'],
+    ['<div class="cifreBox"><b>1</b><b>0</b></div>','PRIMA L\'1, POI LO 0'],
+    ['<span style="font-size:6vh">🖐️🖐️</span>','10 DITA NELLE MANI, 10 NEI PIEDI'],
+    ['<div class="amici">1+9 · 2+8<br>3+7 · 4+6<br>5+5</div>','GLI AMICI DEL 10'],
+    ['<span style="font-size:5.4vh">8 → 9 → 10</span>','IL 10 VIENE DOPO IL 9']
+  ];
+  $('#carte10').innerHTML=carte.map(c=>`<div class="carta10"><div class="vis">${c[0]}</div><div class="txt">${c[1]}</div></div>`).join('');
+  idrata($('#carte10'));
+  const testo='Grazie bambini! Con i vostri quindici regali la slitta è partita. Ecco la carta d\'identità del numero dieci. Il dieci si scrive con due cifre: prima l\'uno, poi lo zero. Cinque e cinque fanno dieci, come le dita delle due mani. Gli amici del dieci sono: uno e nove, due e otto, tre e sette, quattro e sei, cinque e cinque. Il dieci viene dopo il nove.';
+  parla(testo);
+  $('#btnAscoltaFine').onclick=()=>parla(testo,true);
+  const B=[['amici','🤝 AMICI DEL 10?','verde'],['quiz','📺 IL QUIZ DELLA SLITTA','rosso'],['sequenza','🔢 IN FILA PER LA SLITTA','blu']];
+  $('#bonus').innerHTML=B.map(([k,t,c])=>`<button class="btn ${c}" data-ww="${k}" ${(S.links[k]||'').trim()?'':'disabled'}>${t}</button>`).join('');
+  $('#notaWW').textContent = B.some(([k])=>!(S.links[k]||'').trim()) ? 'Maestra: i giochi Wordwall si attivano inserendo i link nel pannello ⚙ (tasto M).' : '';
+  $('#bonus').querySelectorAll('[data-ww]').forEach(b=>b.onclick=()=>{ const l=(S.links[b.dataset.ww]||'').trim(); if(l) window.open(l,'_blank','noopener'); });
+  $('#btnFineMappa').onclick=()=>vaiMappa();
+}
+
+/* =====================================================================
+   PANNELLO DELLA MAESTRA
+   ===================================================================== */
+function pannello(){
+  ovl(`<div class="pannello col">
+    <h2>⚙ PANNELLO DELLA MAESTRA</h2>
+    <label>Link Wordwall – pacco bonus 1 «Amici del 10?» (Coppia o nessuna coppia)</label>
+    <input type="text" id="lkA" value="${S.links.amici||''}" placeholder="https://wordwall.net/it/resource/...">
+    <label>Link Wordwall – pacco bonus 2 «Il quiz della slitta» (Telequiz)</label>
+    <input type="text" id="lkQ" value="${S.links.quiz||''}" placeholder="https://wordwall.net/it/resource/...">
+    <label>Link Wordwall – pacco bonus 3 «In fila per la slitta» (Metti in sequenza)</label>
+    <input type="text" id="lkS" value="${S.links.sequenza||''}" placeholder="https://wordwall.net/it/resource/...">
+    <div class="row" style="justify-content:flex-start">
+      <label><input type="checkbox" id="ckVoce" ${S.voce?'checked':''}> Voce attiva</label>
+      <label><input type="checkbox" id="ckAuto" ${S.autoLettura?'checked':''}> Lettura automatica delle consegne</label>
+    </div>
+    ${voceDisponibile() ? `
+    <label>Voce di Dieci</label>
+    <div class="row" style="justify-content:flex-start;flex-wrap:nowrap"><select id="selVoce" style="flex:1;font-size:2.2vh;padding:.8vh">${opzioniVoce()}</select><button class="btn blu" id="provaVoce">▶ PROVA</button></div>
+    <p class="nota">Le voci più naturali ci sono aprendo il gioco con <b>Microsoft Edge</b> e internet attivo (Isabella, Elsa, Diego o Giuseppe «Natural»). Voci italiane trovate su questo computer: ${VOCI_IT.length}.</p>` : ''}
+    <label>Vai direttamente a un reparto (poi scegli il livello):</label>
+    <div class="vai">${ATTR.map((a,i)=>`<button data-vai="${i}">${a.icona} ${i+1}</button>`).join('')}
+      <button data-mar="0">🐾 MARACHELLE 1</button><button data-mar="1">🐾 MARACHELLE 2</button><button id="pFinale">🦌 LE 10 RENNE</button></div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn verde" id="pSalva">💾 SALVA E CHIUDI</button>
+      <button class="btn blu" id="pRipeti">🔁 RIPETI IL GIOCO (NUOVI NUMERI)</button>
+      <button class="btn oro" id="pSalta">⏭ SALTA IL TURNO IN CORSO</button>
+      <button class="btn blu" id="pFull">⛶ SCHERMO INTERO</button>
+      <button class="btn rosso" id="pReset">↺ RICOMINCIA DA CAPO</button>
+    </div>
+    <p class="nota">I progressi restano salvati in questo browser: se la pagina si chiude, alla riapertura compare «CONTINUA». Bambino attuale: n. ${bambino()} – regali: ${S.turno} su 15 – giro ${giro()}.
+    «Salta il turno» dà comunque il regalo al bambino; «Ripeti il gioco» rifà lo stesso reparto con numeri nuovi, senza contare il turno.</p>
+  </div>`);
+  const salvaP=()=>{ S.links.amici=$('#lkA').value.trim(); S.links.quiz=$('#lkQ').value.trim(); S.links.sequenza=$('#lkS').value.trim();
+    S.voce=$('#ckVoce').checked; S.autoLettura=$('#ckAuto').checked; if($('#selVoce')) S.voceDieci=$('#selVoce').value;
+    if(!S.voce) zitto(); salva(); aggiornaAscolta(); };
+  const inGioco = () => $('#sGioco').classList.contains('on');
+  $('#pSalva').onclick=()=>{ salvaP(); chiudiOvl(); if($('#sFine').classList.contains('on')) vaiFine(); };
+  $('#pRipeti').onclick=()=>{ salvaP(); chiudiOvl(); if(inGioco()) avviaGioco(GIOCO.i, GIOCO.liv); };
+  $('#pSalta').onclick=()=>{ salvaP(); chiudiOvl(); if(inGioco()) turnoFinito(); };
+  if($('#provaVoce')) $('#provaVoce').onclick=()=>{ const old=S.voceDieci; S.voceDieci=$('#selVoce').value; parla('Ciao bambini! Sono Dieci, l\'elfo della fabbrica dei regali.',true); S.voceDieci=old; };
+  $('#pFull').onclick=()=>{ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} };
+  let conferma=false;
+  $('#pReset').onclick=e=>{ if(!conferma){ conferma=true; e.target.textContent='SICURA? TOCCA DI NUOVO'; return; }
+    const l=S.links, v={voce:S.voce,autoLettura:S.autoLettura,voceDieci:S.voceDieci}; S=Object.assign(statoNuovo(),v); S.links=l; salva(); chiudiOvl(); vaiMappa(); };
+  $('#ovl').querySelectorAll('[data-vai]').forEach(b=>b.onclick=()=>{ salvaP(); cartaTurno(+b.dataset.vai); });
+  $('#ovl').querySelectorAll('[data-mar]').forEach(b=>b.onclick=()=>{ salvaP(); marachelle(+b.dataset.mar); });
+  $('#pFinale').onclick=()=>{ salvaP(); granFinale(); };
+}
+function opzioniVoce(){
+  const auto=voceDieci();
+  const ord=VOCI_IT.slice().sort((a,b)=>(/Natural|Online/i.test(b.name)?1:0)-(/Natural|Online/i.test(a.name)?1:0));
+  return `<option value="">Automatica (consigliata) – ${auto?auto.name:'nessuna voce italiana'}</option>`+
+    ord.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}" ${v.name===S.voceDieci?'selected':''}>${v.name}</option>`).join('');
+}
+$('#btnMaestra').onclick=pannello;
+document.addEventListener('keydown',e=>{ if((e.key==='m'||e.key==='M') && !(e.target instanceof HTMLInputElement)) pannello(); });
+
+/* =====================================================================
+   I 5 REPARTI
+   ===================================================================== */
+function vola(da, verso, html){   // un oggetto vola da un punto all'altro dello schermo
+  const r=da.getBoundingClientRect(), d=verso.getBoundingClientRect();
+  const v=document.createElement('div'); v.className='volante'; v.innerHTML=html;
+  v.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  document.body.appendChild(v);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ v.style.left=(d.left+d.width/2-r.width*.25)+'px'; v.style.top=(d.top+d.height/2-r.height*.25)+'px'; v.style.width=(r.width*.5)+'px'; v.style.height=(r.height*.5)+'px'; v.style.opacity='.2'; }));
+  setTimeout(()=>v.remove(),650);
+}
+const GIOC = {'🧸':['ORSETTO','ORSETTI','GLI'],'🚂':['TRENINO','TRENINI','I'],'⚽':['PALLONE','PALLONI','I'],'🚗':['MACCHININA','MACCHININE','LE']};
+const COLORI = {R:{n:'ROSSO',p:'ROSSE',c:'#ef4444',s:'#7f1d1d'}, O:{n:'ORO',p:'ORO',c:'#fcd34d',s:'#b45309'},
+                V:{n:'VERDE',p:'VERDI',c:'#22c55e',s:'#14532d'}, B:{n:'BLU',p:'BLU',c:'#60a5fa',s:'#1e3a8a'}};
+const pallinaHtml = c => `<div class="pallina" style="--c:${COLORI[c].c};--s:${COLORI[c].s}"></div>`;
+
+const GIOCHI = {
+
+/* ---------- 1. IL NASTRO DEI REGALI ---------- */
+nastro(liv){
+  const g=GEN;
+  const k0 = liv===3 ? tra(3,7) : 0;           // regali già nel pacco (livello 3)
+  let presi=0, aiuto=(liv===1), fermo=false;
+  const durata = liv===1 ? 8500 : 7000, ogni = liv===1 ? 1500 : 1200, pCarbone = liv===1 ? .2 : .28;
+  istr(liv===1 ? 'IL NASTRO PORTA I REGALI! TOCCA I PACCHI COLORATI PER METTERLI NELLA SCATOLA: LA SCATOLA HA 10 POSTI. ATTENTO: IL CARBONE NON SI PRENDE!'
+     : liv===2 ? 'ACCHIAPPA I REGALI E METTILI NEL PACCO: NE SERVONO ESATTAMENTE 10. IL PACCO È CHIUSO, QUINDI CONTA BENE! QUANDO SONO 10, TOCCA «CHIUDI IL PACCO».'
+     : `NEL PACCO CI SONO GIÀ ${k0} REGALI. ACCHIAPPA SOLO QUELLI CHE MANCANO PER ARRIVARE A 10, POI TOCCA «CHIUDI IL PACCO».`);
+  $('#stage').innerHTML=`<div class="nastro" id="nastro"></div>
+    <div class="zonaPacco"><div class="pacco" id="pacco"></div>
+      ${liv>1?'<div class="col"><button class="btn verde big" id="chiudi">🎀 CHIUDI IL PACCO</button><button class="btn bianco" id="togli">↩ TOGLI UN REGALO</button></div>':''}</div>`;
+  function render(){
+    const p=$('#pacco'); if(!p) return;
+    if(aiuto) p.innerHTML = cornice10(presi, k0) + (liv>1 ? `<div class="sottoPacco">NEL PACCO: ${k0+presi}${k0+presi<10?` · NE MANCANO ${10-k0-presi}`:''}</div>` : '');
+    else p.innerHTML = svgScatola(liv===3 ? String(k0) : '?') + (liv===3 ? `<div class="sottoPacco">DENTRO CI SONO GIÀ ${k0} REGALI</div>` : '');
+  }
+  const nastro=$('#nastro'), items=[]; let ultimo=-1e9, t0=null;
+  function nuovo(){
+    const carbone = Math.random()<pCarbone && !items.some(it=>it.carbone && it.x<.35);
+    const b=document.createElement('button'); b.className='oggetto';
+    b.innerHTML = carbone ? svgCarbone() : svgPacco(pick(COL_P), rnd(3));
+    const it={el:b, x:0, carbone};
+    b.addEventListener('pointerdown', e=>{ e.preventDefault(); ac(); prendi(it); });
+    nastro.appendChild(b); items.push(it); posiziona(it);
+  }
+  function posiziona(it){ const W=nastro.clientWidth, ew=it.el.offsetWidth||100; it.el.style.transform=`translateX(${(-ew + it.x*(W+ew)).toFixed(1)}px)`; }
+  function loop(now){
+    if(!vivo(g)) return;
+    if(t0===null) t0=now; const dt=Math.min(60, now-t0); t0=now;
+    if(!fermo && !BLOCCO){
+      if(now-ultimo>ogni){ ultimo=now; nuovo(); }
+      for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.x += dt/durata; posiziona(it); if(it.x>1.02){ it.el.remove(); items.splice(i,1); } }
+    }
+    requestAnimationFrame(loop);
+  }
+  function prendi(it){
+    if(BLOCCO || fermo || !it.el.isConnected) return;
+    const i=items.indexOf(it); if(i>=0) items.splice(i,1);
+    if(it.carbone){ it.el.remove(); errore(nastro, 'IL CARBONE NON È UN REGALO! TOCCA SOLO I PACCHI COLORATI.'); return; }
+    if(liv===1 && presi>=10) return;
+    vola(it.el, $('#pacco'), it.el.innerHTML); it.el.remove();
+    presi++; SND.pop(); render();
+    if(liv===1 && presi===10){ fermo=true; successo('10 REGALI: LA SCATOLA È PIENA!'); }
+  }
+  if(liv>1){
+    $('#chiudi').onclick=()=>{
+      if(BLOCCO) return; ac(); const t=k0+presi;
+      if(t===10){ fermo=true; aiuto=true; render(); successo(liv===3 ? `${k0} E ${presi} FANNO 10: IL PACCO È PIENO!` : '10 REGALI: IL PACCO È PIENO!'); }
+      else if(t<10) errore($('#pacco'), liv===3 ? `NEL PACCO NON CI SONO ANCORA 10 REGALI. C'ERANO GIÀ ${k0} REGALI: QUANTI NE MANCANO PER ARRIVARE A 10?` : 'NEL PACCO NON CI SONO ANCORA 10 REGALI: ACCHIAPPANE ANCORA E CONTA BENE!');
+      else errore($('#pacco'), 'NEL PACCO CI SONO PIÙ DI 10 REGALI! TOCCA «TOGLI UN REGALO».');
+    };
+    $('#togli').onclick=()=>{ if(BLOCCO || presi<=0) return; presi--; SND.click(); render(); };
+  }
+  AIUTO=()=>{ aiuto=true; render(); toast('💡','OGNI CASELLA È IL POSTO DI UN REGALO!',true,2400); };
+  SOLUZIONE=async()=>{
+    fermo=true; aiuto=true; render(); const obj=10-k0;
+    while(presi!==obj){ await wait(450); if(!vivo(g)) return; presi += presi<obj ? 1 : -1; SND.pop(); render(); }
+    hoCapito(liv===3 ? `C'ERANO GIÀ ${k0} REGALI E NE SERVIVANO ALTRI ${obj}: ${k0} E ${obj} FANNO 10.` : 'UN PACCO PIENO HA 10 REGALI: 5 SOPRA E 5 SOTTO.');
+  };
+  render(); requestAnimationFrame(loop);
+},
+
+/* ---------- 2. LA MACCHINA DEI NUMERI (le etichette dei pacchi) ---------- */
+etichette(liv){
+  const g=GEN;
+  const tipi=shuffle(Object.keys(GIOC));
+  let A=tipi[0], B=tipi[1], nA, nB=0, modo='solo', target, cornice=false;
+  if(liv===1){ A='🧸'; nA=10; cornice=true; target=10; }
+  else if(liv===2){ nA=pick([7,8,9,10,10,10]); target=nA; }
+  else { modo=pick(['solo','tutti']);
+    if(modo==='solo'){ nA=pick([8,9,10,10]); nB=tra(2,4); target=nA; }
+    else { const tot=pick([9,10,10]); nA=tra(4,6); nB=tot-nA; target=tot; } }
+  const [, NA, AA]=GIOC[A], [, NB, AB]=GIOC[B];
+  const lista=shuffle([...Array(nA).fill(A), ...Array(nB).fill(B)]);
+  const pos = cornice ? lista.map((_,k)=>[14+(k%5)*18, 32+Math.floor(k/5)*38]) : posSparse(lista.length, 5, 4, 12, 88, 16, 84, 8);
+  const T = lista.map((t,k)=>({t, x:pos[k][0], y:pos[k][1], seg:false, nr:0}));
+  let v='', aiuto=false;
+  istr(liv===1 ? `ECCO L'ORDINE DI BABBO NATALE: UNA SCATOLA DI 10 ORSETTI. LA MACCHINA DEI NUMERI È IMPAZZITA: SCRIVI TU IL NUMERO 10 CON I TASTI, POI TOCCA «STAMPA».`
+     : liv===2 ? `QUANTI ${NA} CI SONO NELLA SCATOLA? CONTALI: PUOI TOCCARLI PER SEGNARLI. POI SCRIVI IL NUMERO CON I TASTI E TOCCA «STAMPA».`
+     : modo==='solo' ? `PASTICCIO HA MESCOLATO I GIOCATTOLI! L'ETICHETTA È SOLO PER ${AA} ${NA}: CONTA SOLO QUELLI, POI SCRIVI IL NUMERO E TOCCA «STAMPA».`
+     : `NELLA SCATOLA CI SONO ${AA} ${NA} E ${AB} ${NB}. L'ETICHETTA DICE QUANTI GIOCATTOLI CI SONO IN TUTTO: CONTALI TUTTI, POI SCRIVI IL NUMERO E TOCCA «STAMPA».`);
+  const ordine = liv===1 ? `<span class="em">🧸</span><span class="num tratt">10</span>`
+    : liv===2 || modo==='solo' ? `${liv===3?'SOLO ':''}<span class="em">${A}</span><span class="num">?</span>`
+    : `<span class="em">${A}</span>+<span class="em">${B}</span><span class="num">?</span>`;
+  $('#stage').innerHTML=`<div class="officina">
+      <div class="scatolaG" id="scat"><span class="lbl">📦 LA SCATOLA DEI GIOCATTOLI</span></div>
+      <div class="macchina"><div class="ordine" id="ordine">📝 ORDINE: ${ordine}</div>
+        <div class="display" id="disp"></div><div id="tastiC"></div>
+        <div class="row"><button class="btn bianco" id="canc">⌫ CANCELLA</button><button class="btn verde big" id="stampa">🖨️ STAMPA</button></div>
+        <div class="etichettaOut" id="out"></div></div>
+    </div>`;
+  function renderGioc(){
+    const s=$('#scat'); s.querySelectorAll('.giocattolo').forEach(e=>e.remove());
+    T.forEach(o=>{ const b=document.createElement('button'); b.className='giocattolo'+(o.seg?' seg':'')+(aiuto && modo==='solo' && o.t!==A ? ' spento':'');
+      b.style.left=o.x+'%'; b.style.top=o.y+'%'; b.innerHTML=o.t+(o.nr?`<span class="nr">${o.nr}</span>`:'');
+      b.onclick=()=>{ if(BLOCCO) return; ac(); o.seg=!o.seg; SND.click(); renderGioc(); }; s.appendChild(b); });
+  }
+  function renderDisp(){ $('#disp').innerHTML=`<i>${v[0]||''}</i><i>${v[1]||''}</i>`; }
+  const tasti=tastierino([1,2,3,4,5,6,7,8,9,0], n=>{ if(v.length>=2){ toast('✋','CI SONO SOLO DUE POSTI!',true); return; } v+=n; SND.click(); renderDisp(); });
+  tasti.classList.add('cifre'); $('#tastiC').appendChild(tasti);
+  $('#canc').onclick=()=>{ if(BLOCCO) return; v=v.slice(0,-1); SND.click(); renderDisp(); };
+  const daContare = () => T.filter(o=> modo==='tutti' || o.t===A);
+  function numera(){ // numeri sui giocattoli da contare, da sinistra a destra e dall'alto in basso
+    T.forEach(o=>o.nr=0);
+    daContare().slice().sort((a,b)=> (Math.round(a.y/20)-Math.round(b.y/20)) || (a.x-b.x)).forEach((o,k)=>o.nr=k+1);
+  }
+  $('#stampa').onclick=async()=>{
+    if(BLOCCO) return; ac();
+    if(!v){ toast('✏️','PRIMA SCRIVI IL NUMERO CON I TASTI!',true); return; }
+    const giusto = v===String(target), out=$('#out');
+    out.textContent=v; out.className='etichettaOut on'+(giusto?'':' storta'); SND.stampa();
+    BLOCCO=true; await wait(1100); if(!vivo(g)) return; BLOCCO=false;
+    if(giusto){ attacca(); successo(target===10 ? '10: UN 1 E UNO 0, DUE CIFRE!' : `ETICHETTA PERFETTA: ${target}!`); return; }
+    const s=v; v=''; renderDisp(); out.className='etichettaOut';
+    let h;
+    if(s==='01') h="LA MACCHINA HA STAMPATO ZERO UNO! NEL 10 PRIMA SI SCRIVE L'1, POI LO 0.";
+    else if(target===10 && (s==='1' || s==='0')) h='IL 10 SI SCRIVE CON DUE CIFRE: UN 1 E UNO 0.';
+    else if(liv===1) h="GUARDA IL FOGLIO DELL'ORDINE E COPIA IL NUMERO: PRIMA L'1, POI LO 0.";
+    else if(liv===3 && modo==='solo') h=`CONTA SOLO ${AA} ${NA}, NON GLI ALTRI GIOCATTOLI. TOCCALI MENTRE LI CONTI.`;
+    else if(liv===3) h='CONTA TUTTI I GIOCATTOLI, DI TUTTI E DUE I TIPI. TOCCALI MENTRE LI CONTI.';
+    else h='CONTA DI NUOVO: TOCCA OGNI GIOCATTOLO MENTRE LO CONTI, COSÌ NON NE SALTI NESSUNO.';
+    errore($('#disp'), h);
+  };
+  function attacca(){ const e=document.createElement('div'); e.className='etiBox'; e.textContent=String(target); $('#scat').appendChild(e); }
+  AIUTO=()=>{ aiuto=true; if(liv===1){ $('#ordine').classList.add('aiutoOn'); toast('💡','COPIA IL NUMERO DELL\'ORDINE: PRIMA L\'1, POI LO 0!',true,2600); }
+    else { T.forEach(o=>o.seg=false); numera(); renderGioc(); toast('💡','HO NUMERATO I GIOCATTOLI DA CONTARE!',true,2400); } };
+  SOLUZIONE=async()=>{
+    aiuto=true; T.forEach(o=>{o.seg=false; o.nr=0;}); renderGioc();
+    const ord=daContare().slice().sort((a,b)=> (Math.round(a.y/20)-Math.round(b.y/20)) || (a.x-b.x));
+    for(let k=0;k<ord.length;k++){ await wait(650); if(!vivo(g)) return; ord[k].nr=k+1; ord[k].seg=true; renderGioc(); SND.click(); parla(String(k+1), true); }
+    await wait(800); if(!vivo(g)) return;
+    v=''; for(const c of String(target)){ v+=c; renderDisp(); SND.click(); await wait(500); if(!vivo(g)) return; }
+    const out=$('#out'); out.textContent=v; out.className='etichettaOut on'; SND.stampa(); attacca();
+    hoCapito(liv===3 && modo==='tutti' ? `${nA} ${NA} E ${nB} ${NB} FANNO ${target}.`
+      : target===10 ? `SONO 10 ${NA}. IL 10 SI SCRIVE CON DUE CIFRE: PRIMA L'1, POI LO 0.` : `SONO ${target} ${NA}.`);
+  };
+  renderGioc(); renderDisp();
+},
+
+/* ---------- 3. LA GHIRLANDA DELL'ALBERO ---------- */
+ghirlanda(liv){
+  const g=GEN;
+  const cols=shuffle(Object.keys(COLORI));
+  let unit;
+  if(liv===1) unit=[cols[0],cols[1]];
+  else unit=pick(['AAB','ABB','ABC']).split('').map(ch=>cols['ABC'.indexOf(ch)]);
+  const seq = i => unit[i%unit.length];
+  const dato = liv===1 ? 4 : liv===2 ? 6 : unit.length+1;
+  const palette = liv===1 ? shuffle(cols.slice(0,3)) : shuffle(cols.slice());
+  let perle = Array.from({length:dato},(_,i)=>seq(i));
+  let slot = liv<3, aiuto=false, nuova=-1;
+  const nomiRitmo = Array.from({length:Math.max(unit.length*2,4)},(_,i)=>COLORI[seq(i)].n).join(', ');
+  istr(liv===1 ? `PASTICCIO HA ROTTO LA GHIRLANDA DELL'ALBERO! LE PALLINE SEGUONO UN RITMO: ${nomiRitmo}… CONTINUA IL RITMO TOCCANDO I COLORI, FINCHÉ I 10 POSTI SONO PIENI.`
+     : liv===2 ? 'GUARDA BENE IL RITMO DELLE PALLINE: SI RIPETE SEMPRE UGUALE. CONTINUALO TOCCANDO I COLORI, FINCHÉ I 10 POSTI SONO PIENI.'
+     : 'GUARDA IL RITMO E CONTINUALO. QUESTA VOLTA I POSTI NON SI VEDONO: LA GHIRLANDA DEVE AVERE ESATTAMENTE 10 PALLINE. QUANDO SONO 10, TOCCA «APPENDI LA GHIRLANDA».');
+  if(liv===1) $('#pubblico').textContent=`🗣️ PUBBLICO: SOTTOVOCE, DITE IL RITMO: ${nomiRitmo}…`;
+  $('#stage').innerHTML=`<div class="salaAlbero">
+      <div id="ritmoAiuto" class="frase hidden"></div>
+      <div class="ghirlanda" id="ghir"></div>
+      <div class="row" id="bottoni"></div>
+      <div class="row" style="flex:none"><button class="btn bianco" id="undo">↩ TOGLI L'ULTIMA</button>${liv===3?'<button class="btn verde big" id="appendi">🎄 APPENDI LA GHIRLANDA</button>':''}</div>
+    </div>`;
+  function render(){
+    const quanti = slot ? Math.max(10, perle.length) : perle.length;
+    let h='<div class="ramo"></div><div class="posti">';
+    for(let i=0;i<quanti;i++){ const c=perle[i];
+      h+=`<div class="posto ${i===nuova?'nuova':''}"><div class="gancio"></div>${c?pallinaHtml(c):'<div class="pallina vuota"></div>'}${slot?`<div class="n" ${i>=10?'style="color:#fca5a5"':''}>${i<10?i+1:'IN PIÙ'}</div>`:''}</div>`; }
+    $('#ghir').innerHTML=h+'</div>';
+  }
+  palette.forEach(c=>{ const b=document.createElement('button'); b.className='bPallina'; b.innerHTML=pallinaHtml(c)+`<span>${COLORI[c].n}</span>`;
+    b.onclick=()=>metti(c,b); $('#bottoni').appendChild(b); });
+  function frase(){
+    const ord=[...new Set(unit)], cnt=ord.map(c=>perle.slice(0,10).filter(x=>x===c).length);
+    const parti=ord.map((c,k)=>`${cnt[k]} ${COLORI[c].p}`);
+    return (parti.length===2 ? parti.join(' E ') : parti.slice(0,-1).join(', ')+' E '+parti[parti.length-1]) + ': 10 PALLINE!';
+  }
+  function metti(c, b){
+    if(BLOCCO) return; ac();
+    if(slot && perle.length>=10){ toast('✋', liv===3 ? 'LA GHIRLANDA HA GIÀ 10 PALLINE: TOCCA «APPENDI»!' : 'LA GHIRLANDA È PIENA!', true); return; }
+    if(!slot && perle.length>=13){ toast('✋','LA GHIRLANDA È GIÀ TROPPO LUNGA!',true); return; }
+    if(c!==seq(perle.length)){
+      errore(b, liv===1 ? `ASCOLTA IL RITMO: ${nomiRitmo}… QUALE COLORE VIENE ADESSO?` : 'GUARDA LE PRIME PALLINE: IL RITMO SI RIPETE SEMPRE UGUALE. QUALE COLORE VIENE ADESSO?');
+      return;
+    }
+    perle.push(c); nuova=perle.length-1; SND.pop(); render();
+    if(liv<3 && perle.length===10){ BLOCCO=true; setTimeout(()=>{ if(vivo(g)) successo(frase()); }, 500); }
+  }
+  $('#undo').onclick=()=>{ if(BLOCCO || perle.length<=dato) return; perle.pop(); nuova=-1; SND.click(); render(); };
+  if(liv===3) $('#appendi').onclick=()=>{
+    if(BLOCCO) return; ac(); const n=perle.length;
+    if(n===10) successo(frase());
+    else if(n<10) errore($('#ghir'), 'LA GHIRLANDA È TROPPO CORTA: DEVE AVERE 10 PALLINE. CONTALE!');
+    else errore($('#ghir'), 'LA GHIRLANDA È TROPPO LUNGA! CONTA LE PALLINE E TOGLI QUELLE IN PIÙ CON «TOGLI L\'ULTIMA».');
+  };
+  AIUTO=()=>{ aiuto=true; slot=true; nuova=-1; render();
+    const r=$('#ritmoAiuto'); r.innerHTML=`IL RITMO È: <span class="ritmoBox">${unit.map(pallinaHtml).join('')}</span> E POI SI RICOMINCIA`; r.classList.remove('hidden');
+    parla('Il ritmo è: '+unit.map(c=>COLORI[c].n.toLowerCase()).join(', ')+'. E poi si ricomincia!', true); };
+  SOLUZIONE=async()=>{
+    slot=true; render();
+    while(perle.length>10){ await wait(450); if(!vivo(g)) return; perle.pop(); nuova=-1; SND.click(); render(); }
+    const r=$('#ritmoAiuto'); r.innerHTML=`IL RITMO È: <span class="ritmoBox">${unit.map(pallinaHtml).join('')}</span> E POI SI RICOMINCIA`; r.classList.remove('hidden');
+    while(perle.length<10){ await wait(550); if(!vivo(g)) return; perle.push(seq(perle.length)); nuova=perle.length-1; SND.pop(); render(); }
+    hoCapito(`IL RITMO SI RIPETE SEMPRE UGUALE: ${unit.map(c=>COLORI[c].n).join(', ')}. ${frase()}`);
+  };
+  render();
+},
+
+/* ---------- 4. LO STENDINO DEI GUANTI ---------- */
+stendino(liv){
+  const g=GEN;
+  let modelli;
+  if(liv===1){ const c=shuffle(COL_G).slice(0,5), m=shuffle(MOTIVI); modelli=c.map((col,i)=>({col, mot:m[i]})); }
+  else { // colori e disegni si ripetono: i gemelli si riconoscono solo guardando bene tutti e due
+    const [c1,c2,c3]=shuffle(COL_G), [m1,m2,m3]=shuffle(MOTIVI);
+    modelli=shuffle([{col:c1,mot:m1},{col:c1,mot:m2},{col:c2,mot:m1},{col:c2,mot:m3},{col:c3,mot:m2},{col:c3,mot:m1}]);
+  }
+  const giaAppesi = liv===3 ? pick([3,4]) : 0;
+  const paia = modelli.slice(0,5).map((m,i)=>({col:m.col, mot:m.mot, id:i}));
+  const appesi = paia.slice(0,giaAppesi).map(p=>p.id);
+  let guanti=[];
+  paia.slice(giaAppesi).forEach(p=>{ guanti.push({p:p.id,col:p.col,mot:p.mot,flip:false,via:false}); guanti.push({p:p.id,col:p.col,mot:p.mot,flip:true,via:false}); });
+  if(liv===3) guanti.push({p:-1, col:modelli[5].col, mot:modelli[5].mot, flip:Math.random()<.5, via:false});   // il guanto senza gemello
+  guanti=shuffle(guanti);
+  let sel=null, sbagli=0, aiuto=false, fase = liv===3 ? 'conta' : 'abbina', nuovo=-1, DOM=null;
+  istr(liv===1 ? 'PASTICCIO HA FATTO CADERE I GUANTI DEGLI ELFI NEL CESTO! TOCCA DUE GUANTI GEMELLI, UGUALI, E LI APPENDO INSIEME SULLO STENDINO.'
+     : liv===2 ? 'TROVA I GUANTI GEMELLI E APPENDILI A DUE A DUE. ATTENTO: ALCUNI HANNO LO STESSO COLORE MA UN DISEGNO DIVERSO! GUARDA BENE IL COLORE E IL DISEGNO.'
+     : null);   // livello 3: la consegna la legge la prima domanda
+  $('#stage').innerHTML=`<div class="cortile"><div class="stendino" id="stend"></div>
+      <div id="domS" class="col domS hidden" style="gap:1vh"></div>
+      <div class="cesto" id="cesto"></div></div>`;
+  let contaFatto=false;
+  const mostraConta = () => liv===1 || aiuto || (liv===3 && contaFatto);
+  function renderStend(){
+    let h='<div class="filo"></div>';
+    for(let k=0;k<5;k++){ const id=appesi[k];
+      if(id===undefined) h+='<div class="paio"></div>';
+      else { const p=paia[id]; h+=`<div class="paio pieno ${k===nuovo?'nuovo':''}"><div class="gu">${svgGuanto(p.col,p.mot,false)}</div><div class="gu">${svgGuanto(p.col,p.mot,true)}</div>${mostraConta()?`<div class="conta">${2*(k+1)}</div>`:''}</div>`; } }
+    $('#stend').innerHTML=h;
+  }
+  function renderCesto(){
+    const c=$('#cesto'); c.innerHTML=''; c.classList.toggle('spento', fase!=='abbina');
+    guanti.forEach(gu=>{ if(gu.via) return; const b=document.createElement('button'); b.className='guanto'+(sel===gu?' sel':''); b.innerHTML=svgGuanto(gu.col,gu.mot,gu.flip);
+      b.onclick=()=>tocca(gu,b); gu.btn=b; c.appendChild(b); });
+    if(sel && aiuto){ const tw=guanti.find(x=>x!==sel && !x.via && x.p===sel.p && x.p!==-1); if(tw && tw.btn) tw.btn.classList.add('gemello'); }
+  }
+  function tocca(gu, b){
+    if(BLOCCO || fase!=='abbina') return; ac();
+    if(!sel){ sel=gu; SND.click(); renderCesto(); return; }
+    if(sel===gu){ sel=null; renderCesto(); return; }
+    if(sel.p===gu.p && gu.p!==-1){
+      sel.via=gu.via=true; sel=null; appesi.push(gu.p); nuovo=appesi.length-1; SND.molletta(); renderStend(); renderCesto();
+      if(liv!==2) parla(String(appesi.length*2)+'!', true);
+      if(appesi.length===5) dopoAbbina();
+      return;
+    }
+    sbagli++; SND.ko(); trema(b); sel=null; renderCesto();
+    toast('🧐','NON SONO GEMELLI: GUARDA IL COLORE E IL DISEGNO!',true,2000);
+    if(sbagli===1) parla('Non sono gemelli! Guarda il colore e il disegno.');
+    if(sbagli>=3 && !aiuto){ aiuto=true; renderStend(); setTimeout(()=>{ if(vivo(g)){ toast('💡','AIUTO: QUANDO TOCCHI UN GUANTO, IL SUO GEMELLO LAMPEGGIA!',true,2800); parla('Ecco un aiuto: quando tocchi un guanto, il suo gemello lampeggia!'); } },2100); }
+  }
+  function domanda(testo, opz, giusta, hint, spieg, poi, consegna){
+    fase='domanda'; renderCesto(); DOM={giusta, spieg};
+    const d=$('#domS'); d.classList.remove('hidden'); d.innerHTML=`<div class="frase">${testo}</div>`;
+    d.appendChild(tastierino(opz, (n,b)=>{
+      if(n===giusta){ b.classList.add('giusto'); SND.ok(); BLOCCO=true; setTimeout(()=>{ if(!vivo(g)) return; BLOCCO=false; poi(); }, 1300); }
+      else { b.classList.add('sbagliato'); b.disabled=true; errore(b, typeof hint==='function' ? hint(n) : hint); }
+    }));
+    istr(consegna || testo);
+  }
+  const hintGuanti = n => n===5 ? '5 SONO LE PAIA! MA OGNI PAIO HA 2 GUANTI: CONTALI DI 2 IN 2, 2, 4, 6…' : 'OGNI PAIO HA 2 GUANTI: CONTALI DI 2 IN 2, 2, 4, 6…';
+  function dopoAbbina(){
+    if(liv===3){ BLOCCO=true; setTimeout(()=>{ if(vivo(g)) successo('2, 4, 6, 8, 10: 10 GUANTI, 5 PAIA!'); }, 700); return; }
+    BLOCCO=true;
+    setTimeout(()=>{ if(!vivo(g)) return; BLOCCO=false;
+      if(liv===1) domanda('QUANTI GUANTI CI SONO IN TUTTO SULLO STENDINO?', [5,9,10], 10, hintGuanti, '2, 4, 6, 8, 10: SONO 10 GUANTI, 5 PAIA.',
+        ()=>successo('10 GUANTI: 5 PAIA!'));
+      else domanda('QUANTE PAIA DI GUANTI CI SONO SULLO STENDINO?', [2,4,5,10], 5, 'UN PAIO SONO 2 GUANTI GEMELLI APPESI INSIEME. CONTA LE COPPIE SUL FILO.', 'SUL FILO CI SONO 5 PAIA.',
+        ()=>{ $('#domS').innerHTML=''; ERR=0;
+          domanda('E QUANTI GUANTI CI SONO IN TUTTO? CONTALI DI 2 IN 2!', [5,8,10,12], 10, hintGuanti, '2, 4, 6, 8, 10: 5 PAIA SONO 10 GUANTI.', ()=>successo('5 PAIA, 10 GUANTI!')); });
+    }, 900);
+  }
+  if(liv===3){
+    const n=giaAppesi*2;
+    domanda('QUANTI GUANTI CI SONO SULLO STENDINO? CONTALI DI 2 IN 2!', n===6?[3,5,6,8]:[4,7,8,10], n, hintGuanti, `${Array.from({length:giaAppesi},(_,k)=>2*(k+1)).join(', ')}: SONO ${n} GUANTI.`,
+      ()=>{ $('#domS').classList.add('hidden'); fase='abbina'; contaFatto=true; renderStend(); renderCesto();
+        istr(`GIUSTO, ${n} GUANTI! MA SULLO STENDINO DEVONO ESSERCI 10 GUANTI, PER 5 ELFI. TROVA NEL CESTO I GEMELLI CHE MANCANO E APPENDILI. ATTENTO: C'È UN GUANTO SENZA GEMELLO!`); },
+      'SULLO STENDINO CI SONO GIÀ ALCUNE PAIA DI GUANTI. QUANTI GUANTI CI SONO? CONTALI DI 2 IN 2!');
+  }
+  AIUTO=()=>{ aiuto=true; renderStend(); toast('💡','GUARDA I NUMERI SOTTO LE PAIA: SI CONTA DI 2 IN 2!',true,2600); };
+  SOLUZIONE=async()=>{
+    aiuto=true; renderStend();
+    if(DOM){ const b=[...$('#domS').querySelectorAll('.tasti button')].find(x=>+x.textContent===DOM.giusta); if(b) b.classList.add('giusto'); }
+    const conta=$('#stend').querySelectorAll('.conta');
+    for(const c of conta){ await wait(600); if(!vivo(g)) return; c.style.transform='translateX(-50%) scale(1.4)'; SND.click(); parla(c.textContent, true); }
+    if(liv===3){ fase='abbina';
+      while(appesi.length<5){ await wait(700); if(!vivo(g)) return; const gu=guanti.find(x=>!x.via && x.p!==-1); guanti.filter(x=>x.p===gu.p).forEach(x=>x.via=true); appesi.push(gu.p); nuovo=appesi.length-1; SND.molletta(); renderStend(); renderCesto(); }
+      hoCapito(`${DOM.spieg} CON LE PAIA CHE MANCAVANO SI ARRIVA A 10: 2, 4, 6, 8, 10.`);
+    } else hoCapito(DOM ? DOM.spieg : '');
+  };
+  renderStend(); renderCesto();
+},
+
+/* ---------- 5. LA TOMBOLA DEGLI ELFI ---------- */
+tombola(liv){
+  const g=GEN;
+  let cart;
+  if(liv===1) cart=[1,10,...shuffle([2,3,4,5,6,7,8,9]).slice(0,3)];
+  else cart=[10,...shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4)];
+  cart.sort((a,b)=>a-b);
+  const fuori=shuffle([1,2,3,4,5,6,7,8,9].filter(x=>!cart.includes(x)));
+  const estr=shuffle(cart.slice());
+  if(liv>1){ for(let k=0;k<(liv===2?1:2);k++) estr.splice(tra(1,estr.length-1),0,fuori[k]); }   // numeri che non ci sono (mai per ultimi)
+  const forme=estr.map(n=> liv===1 ? {tipo:'cifra'} : liv===2 ? {tipo: n<=6 ? pick(['pallini','cornice','dado']) : pick(['pallini','cornice']), pos:posSparse(n,4,4,14,86,14,86,6)} : misterioso(n));
+  function misterioso(n){
+    const o=[];
+    if(n===10) o.push({t:'IL NUMERO CHE VIENE SUBITO DOPO IL 9', a:'9 → ?'},{t:'5 E 5', a:dotsInl(5)+'+'+dotsInl(5)},{t:'8 E 2', a:dotsInl(8)+'+'+dotsInl(2)},{t:'IL NUMERO CHE SI SCRIVE CON UN 1 E UNO 0', a:'1 · 0'});
+    else { if(n>=2) o.push({t:`IL NUMERO CHE VIENE SUBITO DOPO IL ${n-1}`, a:`${n-1} → ?`});
+      o.push({t:`IL NUMERO CHE VIENE SUBITO PRIMA DEL ${n+1}`, a:`? ← ${n+1}`});
+      if(n>=3){ const a=tra(1,n-1); o.push({t:`${a} E ${n-a}`, a:dotsInl(a)+'+'+dotsInl(n-a)}); } }
+    return Object.assign({tipo:'ind'}, pick(o));
+  }
+  let i=-1, coperti=new Set(), aiuto=false, inAttesa=false;
+  istr(liv===1 ? 'TOMBOLA DI NATALE! TOCCA «ESTRAI»: DAL SACCHETTO ESCE UN NUMERO. CERCALO NELLA TUA CARTELLA E TOCCALO: CI METTIAMO SOPRA UN FAGIOLO. SE COPRI TUTTI E 5 I NUMERI, FAI CINQUINA!'
+     : liv===2 ? 'TOMBOLA DI NATALE! QUESTA VOLTA I NUMERI ESCONO COME PALLINI: CONTALI E COPRI IL NUMERO GIUSTO NELLA TUA CARTELLA. SE IL NUMERO NON C\'È, TOCCA «NON CE L\'HO». TOCCA «ESTRAI» PER COMINCIARE!'
+     : 'TOMBOLA DI NATALE! QUESTA VOLTA ESCONO NUMERI MISTERIOSI: ASCOLTA L\'INDOVINELLO E COPRI IL NUMERO GIUSTO. SE IL NUMERO NON C\'È NELLA TUA CARTELLA, TOCCA «NON CE L\'HO». TOCCA «ESTRAI» PER COMINCIARE!');
+  $('#stage').innerHTML=`<div class="salaTombola">
+      <div class="estrazione"><div class="cartellino" id="nEstr">IL SACCHETTO DEI NUMERI</div>
+        <div class="palla" id="palla"><div class="vuotaP">🎄</div></div>
+        <div class="row"><button class="btn rosso big" id="estrai">🎄 ESTRAI!</button>${liv>1?'<button class="btn bianco" id="nonce" disabled>🙅 NON CE L\'HO</button>':''}</div></div>
+      <div class="cartella"><div class="tt">🎫 LA TUA CARTELLA</div><div class="riga" id="cart"></div><div class="cinquina" id="cinq"></div></div>
+    </div>`;
+  function palla(){
+    const n=estr[i], f=forme[i]; let h='';
+    if(f.tipo==='cifra') h=`<div class="cif">${n}</div>${aiuto?`<div class="indA">${dotsInl(n)}</div>`:''}`;
+    else if(f.tipo==='pallini') h=`<div class="pSparsi">${f.pos.map(([x,y],k)=>`<i style="left:${x}%;top:${y}%">${aiuto?k+1:''}</i>`).join('')}</div>`;
+    else if(f.tipo==='cornice') h=`<div class="cMini">${Array.from({length:10},(_,k)=>`<i class="${k<n?'on':''}">${aiuto&&k<n?k+1:''}</i>`).join('')}</div>`;
+    else if(f.tipo==='dado'){ const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n]; h=`<div class="dado">${Array.from({length:9},(_,k)=>`<i class="${P.includes(k)?'on':''}"></i>`).join('')}</div>`; }
+    else h=`<div class="ind">${f.t}</div>${aiuto?`<div class="indA">${f.a}</div>`:''}`;
+    $('#palla').innerHTML=h;
+  }
+  function renderCart(){
+    $('#cart').innerHTML=cart.map(n=>`<button class="c" data-n="${n}">${n}${coperti.has(n)?'<span class="fagiolo"></span>':''}</button>`).join('');
+    $('#cart').querySelectorAll('.c').forEach(b=>b.onclick=()=>tocca(+b.dataset.n, b));
+    $('#cinq').innerHTML=cart.map((_,k)=>`<i class="${k<coperti.size?'on':''}"></i>`).join('');
+  }
+  async function estrai(){
+    if(BLOCCO || inAttesa || i>=estr.length-1) return; ac();
+    i++; inAttesa=true; $('#estrai').disabled=true;
+    const p=$('#palla'); p.classList.remove('scuoti'); void p.offsetWidth; p.classList.add('scuoti'); p.innerHTML='<div class="vuotaP">❓</div>'; SND.estrai();
+    $('#nEstr').textContent=`ESTRAZIONE N. ${i+1}`;
+    await wait(800); if(!vivo(g)) return;
+    palla(); if($('#nonce')) $('#nonce').disabled=false;
+    const f=forme[i];
+    istr(f.tipo==='ind' ? `NUMERO MISTERIOSO: ${f.t}. CERCALO NELLA TUA CARTELLA!`
+       : f.tipo==='cifra' ? 'È USCITO UN NUMERO! CERCALO NELLA TUA CARTELLA E TOCCALO.'
+       : f.tipo==='dado' ? 'GUARDA IL DADO: QUANTI PUNTINI? CERCA IL NUMERO NELLA TUA CARTELLA.'
+       : 'QUANTI PALLINI? CONTALI E CERCA IL NUMERO NELLA TUA CARTELLA.');
+  }
+  function prossimo(){
+    inAttesa=false; if($('#nonce')) $('#nonce').disabled=true;
+    if(coperti.size===cart.length){ BLOCCO=true; setTimeout(()=>{ if(vivo(g)) successo('CINQUINA! HAI COPERTO TUTTI E 5 I NUMERI!'); }, 700); return; }
+    $('#estrai').disabled=false; $('#estrai').classList.add('capito'); setTimeout(()=>{ const e=$('#estrai'); if(e) e.classList.remove('capito'); }, 2500);
+  }
+  function suggerimento(){
+    const n=estr[i], f=forme[i];
+    if(!cart.includes(n)) return 'GUARDA BENE LA TUA CARTELLA: QUESTO NUMERO C\'È? SE NON C\'È, TOCCA «NON CE L\'HO».';
+    if(f.tipo==='cifra') return n===10 ? 'IL NUMERO USCITO HA DUE CIFRE: UN 1 E UNO 0!' : n===1 ? 'IL NUMERO USCITO HA UNA CIFRA SOLA: NON È IL 10!' : 'GUARDA BENE LA FORMA DEL NUMERO NELLA PALLA E CERCALA NELLA CARTELLA.';
+    if(f.tipo==='ind') return 'ASCOLTA DI NUOVO IL NUMERO MISTERIOSO: TOCCA IL TASTO CON L\'ALTOPARLANTE.';
+    return 'CONTA I PALLINI UNO ALLA VOLTA, CON IL DITO.';
+  }
+  function tocca(n, b){
+    if(BLOCCO || !inAttesa) return; ac();
+    if(coperti.has(n)){ toast('🫘','QUESTO NUMERO È GIÀ COPERTO!',true); return; }
+    if(n===estr[i]){ coperti.add(n); SND.pop(); renderCart(); prossimo(); }
+    else errore(b, suggerimento());
+  }
+  $('#estrai').onclick=estrai;
+  if($('#nonce')) $('#nonce').onclick=()=>{
+    if(BLOCCO || !inAttesa) return; ac();
+    if(!cart.includes(estr[i])){ SND.ok(); toast('👍',`GIUSTO: IL ${estr[i]} NON C'È!`,false,1600); parla(`Giusto, il ${estr[i]} non c'è!`); prossimo(); }
+    else errore($('#nonce'), 'GUARDA BENE: QUESTO NUMERO C\'È NELLA TUA CARTELLA!');
+  };
+  AIUTO=()=>{ aiuto=true; if(inAttesa) palla(); toast('💡', liv===1 ? 'NELLA PALLA CI SONO ANCHE I PALLINI DA CONTARE!' : liv===2 ? 'HO NUMERATO I PALLINI!' : 'NELLA PALLA C\'È UN DISEGNO CHE TI AIUTA!', true, 2400); };
+  SOLUZIONE=async()=>{
+    aiuto=true; palla(); const n=estr[i], f=forme[i], c=cart.includes(n);
+    await wait(500); if(!vivo(g)) return;
+    if(c){ const b=$('#cart').querySelector(`[data-n="${n}"]`); b.classList.add('aiutoOn'); await wait(1200); if(!vivo(g)) return; coperti.add(n); renderCart(); SND.pop(); }
+    else $('#nonce').classList.add('aiutoOn');
+    const quale = f.tipo==='cifra' ? `È USCITO IL ${n}.` : f.tipo==='ind' ? `${f.t}: È IL ${n}.` : `SONO ${n} PALLINI.`;
+    hoCapito(quale + (c ? '' : ` IL ${n} NON C'È NELLA CARTELLA: SI TOCCA «NON CE L'HO».`));
+  };
+  renderCart();
+}
+};
+
+/* ---------- avvio ---------- */
+precarica();
+idrata(document);
+introInit();
+aggiornaAscolta();
+window.__escape = {S:()=>S, setS:o=>{S=Object.assign(S,o);salva();}, avviaGioco, vaiMappa, cartaTurno, marachelle, granFinale, vaiFine, turnoFinito};
+</script>
+</body>
+</html>
